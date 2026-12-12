@@ -54,7 +54,7 @@
 
   #secret-view, #view-yes, #view-no, #page-perf, #page-please,
   #page-artlife, #page-artifact-2, #page-artifact-3, #page-being, #page-here, #page-clefs,
-  #page-thesurface, #page-ofstone {
+  #page-thesurface, #page-ofstone, #page-bedroom {
     position:fixed;
     inset:0;
     z-index:3;
@@ -256,7 +256,8 @@
   #page-perf video,
   #page-please video,
   #page-artifact-3 video,
-  #page-here video{
+  #page-here video,
+  #page-bedroom video{
     position:absolute;
     top:50%; left:50%;
     min-width:100%; min-height:100%;
@@ -265,6 +266,26 @@
     object-fit:cover;
     z-index:0;
   }
+
+  #bedroom-light-toggle{
+    position:absolute;
+    top:5%;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:10;
+    background:transparent;
+    border:none;
+    padding:0;
+    font-family:Arial, sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    color:var(--letter-color);
+    cursor:pointer;
+    opacity:.85;
+    transition:opacity .2s;
+    text-align:center;
+  }
+  #bedroom-light-toggle:hover{ opacity:1; }
 
   /* VIDEOS CORRIDOR */
   #corridor-video, #corridor-video-2 {
@@ -316,6 +337,7 @@
   body.v-clefs #page-clefs{ opacity:1; pointer-events:auto; }
   body.v-thesurface #page-thesurface{ opacity:1; pointer-events:auto; }
   body.v-ofstone #page-ofstone{ opacity:1; pointer-events:auto; }
+  body.v-bedroom #page-bedroom{ opacity:1; pointer-events:auto; }
 
   #page-note{
     position:fixed;
@@ -455,7 +477,8 @@
   #page-here .back,
   #page-clefs .back,
   #page-thesurface .back,
-  #page-ofstone .back {
+  #page-ofstone .back,
+  #page-bedroom .back {
     position:absolute;
     bottom:0; left:0;
     z-index:10;
@@ -501,6 +524,28 @@
   #artifact-3{ bottom:22%; left:50%; transform:translate(-50%, 0); }
   #artifact-1{ left:18%;  top:50%; transform:translate(0, -50%); }
   #artifact-2{ right:18%; top:50%; transform:translate(0, -50%); }
+
+  #please-bed-msg{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%, -50%);
+    z-index:4;
+    background:transparent;
+    border:none;
+    padding:0;
+    margin:0;
+    font-family:Arial, sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    color:var(--letter-color);
+    cursor:pointer;
+    opacity:.85;
+    transition:opacity .2s;
+    display:none;
+    text-align:center;
+  }
+  #please-bed-msg:hover{ opacity:1; }
 
   #please-messages{
     position:absolute;
@@ -661,6 +706,10 @@
 <audio id="thesurface-son" loop preload="auto"><source src="thesurface-son.mp3" type="audio/mpeg"></audio>
 <audio id="ofstone-son" loop preload="auto"><source src="ofstone-son.mp3" type="audio/mpeg"></audio>
 
+<!-- SONS BEDROOM -->
+<audio id="son-night-bedroom" loop preload="auto"><source src="son.night.bedroom.mp3" type="audio/mpeg"></audio>
+<audio id="son-bedroom" loop preload="auto"><source src="son.bedroom.mp3" type="audio/mpeg"></audio>
+
 <div id="secret-view">
   <video autoplay muted loop playsinline><source src="video-suite.mp4" type="video/mp4"></video>
   <div class="options" id="yesno-options">
@@ -745,6 +794,13 @@
   <a class="back" href="#" id="back-link-here">← retour</a>
 </div>
 
+<div id="page-bedroom">
+  <video id="bedroom-night-video" muted loop playsinline preload="auto"><source src="night.bedroom.mp4" type="video/mp4"></video>
+  <video id="bedroom-day-video" muted loop playsinline preload="auto" style="display:none;"><source src="bedroom.mp4" type="video/mp4"></video>
+  <button type="button" id="bedroom-light-toggle">turn the light on</button>
+  <a class="back" href="#" id="back-link-bedroom">← retour</a>
+</div>
+
 <div id="page-perf">
   <video id="perf-bg-video" loop playsinline><source src="video-perf.mp4" type="video/mp4"></video>
   <video class="perf-hold-video" id="perf-hold-1" muted loop playsinline preload="auto"><source src="video-perf-hold-1.mp4" type="video/mp4"></video>
@@ -769,6 +825,7 @@
     <div class="artifact-item" id="artifact-1"><video loop playsinline><source src="artfact-1.mp4" type="video/mp4"></video></div>
     <div class="artifact-item" id="artifact-2"><video loop playsinline><source src="artfact-2.mp4" type="video/mp4"></video></div>
   </div>
+  <button type="button" id="please-bed-msg">Now, let's go to bed.</button>
   <a class="back" href="#" id="back-link-please">← retour</a>
 </div>
 
@@ -823,7 +880,7 @@
 
 <script>
 (function(){
-  var word = "SUBLIME IN ALL PLACES SUBLIME IN ALL PLACES SUBLIME IN ALL PLACES";
+  var word = "SUBLIME IN ALL PLACES SUBLIME IN ALL PLACES SUBLIME IN ALL PLACES DDDDDD";
   var chars = word.split('').filter(function(c){ return c !== ' '; });
   var stage = document.getElementById('stage');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -916,9 +973,11 @@
 
   var solvedSublime = false;
   var solvedPlease = false;
+  var solvedBed = false;
   var needed = ['S','U','B','L','I','M','E']; 
   var sublimeCounts = { S:1, U:1, B:1, L:1, I:1, M:1, E:1 };
   var pleaseCounts  = { P:1, L:1, E:2, A:1, S:1 };
+  var bedCounts     = { B:1, E:1, D:1 };
 
   function bounceOffBox(L){
     var r = portalEl.getBoundingClientRect();
@@ -969,7 +1028,7 @@
   }
 
   function updatePortalState(){
-    if(solvedSublime && solvedPlease) return;
+    if(solvedSublime && solvedPlease && solvedBed) return;
     var counts = boxLetterCounts();
     if(!solvedSublime && satisfiesCounts(counts, sublimeCounts)){
       solvedSublime = true; clearBox();
@@ -979,6 +1038,11 @@
     if(!solvedPlease && satisfiesCounts(counts, pleaseCounts)){
       solvedPlease = true; clearBox();
       setTimeout(function(){ navStack.push(currentView); showPlease(); }, 400);
+      return;
+    }
+    if(!solvedBed && satisfiesCounts(counts, bedCounts)){
+      solvedBed = true; clearBox();
+      setTimeout(function(){ navStack.push(currentView); showBedroom(); }, 400);
     }
   }
 
@@ -998,11 +1062,12 @@
     'here': document.getElementById('page-here'),
     'clefs': document.getElementById('page-clefs'),
     'thesurface': document.getElementById('page-thesurface'),
-    'ofstone': document.getElementById('page-ofstone')
+    'ofstone': document.getElementById('page-ofstone'),
+    'bedroom': document.getElementById('page-bedroom')
   };
 
   function clearAllViewClasses(){
-    document.body.classList.remove('opened', 'v-secret', 'v-yes', 'v-no', 'v-perf', 'v-please', 'v-artifact-1', 'v-artifact-2', 'v-artifact-3', 'v-note', 'v-being', 'v-here', 'v-clefs', 'v-thesurface', 'v-ofstone');
+    document.body.classList.remove('opened', 'v-secret', 'v-yes', 'v-no', 'v-perf', 'v-please', 'v-artifact-1', 'v-artifact-2', 'v-artifact-3', 'v-note', 'v-being', 'v-here', 'v-clefs', 'v-thesurface', 'v-ofstone', 'v-bedroom');
     Object.keys(allViewEls).forEach(function(key){
       var el = allViewEls[key];
       el.style.opacity = '0'; el.style.pointerEvents = 'none';
@@ -1030,6 +1095,16 @@
     const s2 = document.getElementById('ofstone-son');
     s2.pause(); s2.currentTime = 0;
 
+    // Reset Bedroom
+    var bNightVid = document.getElementById('bedroom-night-video');
+    var bDayVid = document.getElementById('bedroom-day-video');
+    bNightVid.pause(); bNightVid.style.display = 'none';
+    bDayVid.pause(); bDayVid.style.display = 'none';
+    var sNightBed = document.getElementById('son-night-bedroom');
+    sNightBed.pause(); sNightBed.currentTime = 0;
+    var sDayBed = document.getElementById('son-bedroom');
+    sDayBed.pause(); sDayBed.currentTime = 0;
+
     // Reset Clefs (Visuel uniquement, clefsIndex est préservé pour le retour en arrière)
     var clefVid = document.getElementById('clefs-bg-video');
     clefVid.pause();
@@ -1052,7 +1127,7 @@
   function goHome(){
     clearAllViewClasses();
     clefsIndex = 0; // Reset définitif de l'index des clefs seulement au retour à l'accueil
-    solvedSublime = false; solvedPlease = false;
+    solvedSublime = false; solvedPlease = false; solvedBed = false;
     resetYesSequence(); switchTrack(bgmHome);
     perfBgVideo.pause(); perfHideOverlay();
     clearTimeout(perfHoldTimer);
@@ -1283,6 +1358,60 @@
   document.getElementById('back-link-thesurface').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
   document.getElementById('back-link-ofstone').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
 
+  /* ---------------- BEDROOM LOGIC ---------------- */
+  var bedroomNightVideo = document.getElementById('bedroom-night-video');
+  var bedroomDayVideo = document.getElementById('bedroom-day-video');
+  var bedroomLightBtn = document.getElementById('bedroom-light-toggle');
+  var sonNightBedroom = document.getElementById('son-night-bedroom');
+  var sonBedroom = document.getElementById('son-bedroom');
+  var bedroomLightOn = false;
+
+  sonNightBedroom.volume = 0.6;
+  sonBedroom.volume = 0.6;
+
+  function enterBedroomPage(){
+    bedroomLightOn = false;
+    bedroomLightBtn.textContent = 'turn the light on';
+    bedroomDayVideo.pause();
+    bedroomDayVideo.style.display = 'none';
+    bedroomNightVideo.style.display = 'block';
+    bedroomNightVideo.currentTime = 0;
+    bedroomNightVideo.play().catch(function(){});
+    switchTrack(sonNightBedroom);
+  }
+
+  function showBedroom(){
+    clearAllViewClasses();
+    revealView('bedroom');
+    enterBedroomPage();
+    currentView = 'bedroom';
+  }
+
+  bedroomLightBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    if(!bedroomLightOn){
+      bedroomLightOn = true;
+      bedroomLightBtn.textContent = 'turn the light off';
+      if(soundOn) sfxLight1.cloneNode(true).play().catch(function(){});
+      bedroomNightVideo.pause();
+      bedroomNightVideo.style.display = 'none';
+      bedroomDayVideo.style.display = 'block';
+      bedroomDayVideo.currentTime = 0;
+      bedroomDayVideo.play().catch(function(){});
+      switchTrack(sonBedroom);
+    } else {
+      bedroomLightOn = false;
+      bedroomLightBtn.textContent = 'turn the light on';
+      if(soundOn) sfxLight2.cloneNode(true).play().catch(function(){});
+      bedroomDayVideo.pause();
+      bedroomDayVideo.style.display = 'none';
+      bedroomNightVideo.style.display = 'block';
+      bedroomNightVideo.currentTime = 0;
+      bedroomNightVideo.play().catch(function(){});
+      switchTrack(sonNightBedroom);
+    }
+  });
+
 
   /* ---------------- RESTE DE LA LOGIQUE ---------------- */
 
@@ -1291,6 +1420,9 @@
   function showPlease(){ clearAllViewClasses(); revealView('please'); switchTrack(bgmHome); enterPleasePage(); currentView = 'please'; }
   
   function showArtifact(n){
+    if(n === '1' || n === '2' || n === '3'){
+      visitedArtifacts[n] = true;
+    }
     clearAllViewClasses();
     revealView('artifact-' + n);
     if(n === '1'){
@@ -1335,6 +1467,7 @@
       case 'clefs': showClefs(); break;
       case 'thesurface': showTheSurface(); break;
       case 'ofstone': showOfStone(); break;
+      case 'bedroom': showBedroom(); break;
       default: goHome();
     }
   }
@@ -1348,6 +1481,7 @@
   document.getElementById('back-link-being').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
   document.getElementById('back-link-here').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
   document.getElementById('back-link-clefs').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
+  document.getElementById('back-link-bedroom').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
 
   document.getElementById('msg-being').addEventListener('click', function(){ navStack.push(currentView); showBeing(); });
   document.getElementById('msg-here').addEventListener('click', function(){ navStack.push(currentView); showHere(); });
@@ -1409,7 +1543,11 @@
       if(noteClickHistory.length > noteWinningSequence.length){ noteClickHistory.shift(); }
       var matches = noteClickHistory.length === noteWinningSequence.length &&
         noteClickHistory.every(function(v, i){ return v === noteWinningSequence[i]; });
-      if(matches){ noteSolved = true; imgAutismEl.style.display = 'block'; }
+      if(matches){
+        noteSolved = true;
+        visitedArtifacts['4'] = true;
+        imgAutismEl.style.display = 'block';
+      }
     });
   });
 
@@ -1431,7 +1569,9 @@
   var pleasePlacedPositions = [];
   var PLEASE_MIN_DIST = 170; 
   var pleaseArtifactsEl = document.getElementById('please-artifacts');
+  var pleaseBedMsgEl = document.getElementById('please-bed-msg');
   var pleaseArtifactsShown = false;
+  var visitedArtifacts = { '1': false, '2': false, '3': false, '4': false };
   var artifactVideos = [
     document.querySelector('#artifact-1 video'), 
     document.querySelector('#artifact-2 video'), 
@@ -1451,6 +1591,7 @@
     pleaseMsgIndex = 0; pleaseMessagesEl.innerHTML = '';
     pleasePlacedPositions = []; pleaseArtifactsShown = false;
     pleaseArtifactsEl.classList.remove('show');
+    pleaseBedMsgEl.style.display = 'none';
     artifactVideos.forEach(function(v){ if(v){ v.pause(); v.currentTime = 0; } });
     artifactsRevealSound.pause(); artifactsRevealSound.currentTime = 0;
   }
@@ -1468,9 +1609,14 @@
     pleasePlacedPositions.push({x:x, y:y}); return {x:x, y:y};
   }
 
+  function allArtifactsVisited(){
+    return visitedArtifacts['1'] && visitedArtifacts['2'] && visitedArtifacts['3'] && visitedArtifacts['4'];
+  }
+
   function revealPleaseArtifacts(){
     pleaseArtifactsShown = true; pleaseMessagesEl.innerHTML = '';
     pleaseArtifactsEl.classList.add('show');
+    pleaseBedMsgEl.style.display = allArtifactsVisited() ? 'block' : 'none';
     artifactVideos.forEach(function(v){ if(v){ v.currentTime = 0; v.play().catch(function(){}); } });
     artifactsRevealSound.currentTime = 0; artifactsRevealSound.play().catch(function(){});
   }
@@ -1479,9 +1625,15 @@
     navStack.pop(); showPlease(); pleaseMsgIndex = pleasePhrases.length; revealPleaseArtifacts();
   }
 
+  pleaseBedMsgEl.addEventListener('click', function(e){
+    e.stopPropagation();
+    goHome();
+  });
+
   pleaseContainer.addEventListener('click', function(e){
     if(e.target.closest && e.target.closest('.back')) return;
     if(e.target.closest && e.target.closest('.artifact-item')) return;
+    if(e.target.closest && e.target.closest('#please-bed-msg')) return;
     if(pleaseMsgIndex < pleasePhrases.length){
       var phrase = pleasePhrases[pleaseMsgIndex]; pleaseMsgIndex++;
       var pos = pickPleasePosition();
@@ -1960,6 +2112,7 @@
     if(e.key === 'n'){ goHome(); navStack.push('home'); navStack.push('please'); showNote(); }
     if(e.key === 'b'){ goHome(); navStack.push('home'); navStack.push('no'); showBeing(); }
     if(e.key === 'c'){ goHome(); navStack.push('home'); navStack.push('no'); navStack.push('being'); showClefs(); }
+    if(e.key === 'v'){ solvedBed = true; goHome(); navStack.push('home'); showBedroom(); }
   });
 })();
 </script>
