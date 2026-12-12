@@ -709,6 +709,8 @@
 <!-- SONS BEDROOM -->
 <audio id="son-night-bedroom" loop preload="auto"><source src="son.night.bedroom.mp3" type="audio/mpeg"></audio>
 <audio id="son-bedroom" loop preload="auto"><source src="son.bedroom.mp3" type="audio/mpeg"></audio>
+<audio id="switch-sfx-3" preload="auto"><source src="switch-sfx-3.mp3" type="audio/mpeg"></audio>
+<audio id="switch-sfx-4" preload="auto"><source src="switch-sfx-4.mp3" type="audio/mpeg"></audio>
 
 <div id="secret-view">
   <video autoplay muted loop playsinline><source src="video-suite.mp4" type="video/mp4"></video>
@@ -1364,6 +1366,8 @@
   var bedroomLightBtn = document.getElementById('bedroom-light-toggle');
   var sonNightBedroom = document.getElementById('son-night-bedroom');
   var sonBedroom = document.getElementById('son-bedroom');
+  var sfxBedroomOn = document.getElementById('switch-sfx-3');
+  var sfxBedroomOff = document.getElementById('switch-sfx-4');
   var bedroomLightOn = false;
 
   sonNightBedroom.volume = 0.6;
@@ -1392,7 +1396,7 @@
     if(!bedroomLightOn){
       bedroomLightOn = true;
       bedroomLightBtn.textContent = 'turn the light off';
-      if(soundOn) sfxLight1.cloneNode(true).play().catch(function(){});
+      if(soundOn) sfxBedroomOn.cloneNode(true).play().catch(function(){});
       bedroomNightVideo.pause();
       bedroomNightVideo.style.display = 'none';
       bedroomDayVideo.style.display = 'block';
@@ -1402,7 +1406,7 @@
     } else {
       bedroomLightOn = false;
       bedroomLightBtn.textContent = 'turn the light on';
-      if(soundOn) sfxLight2.cloneNode(true).play().catch(function(){});
+      if(soundOn) sfxBedroomOff.cloneNode(true).play().catch(function(){});
       bedroomDayVideo.pause();
       bedroomDayVideo.style.display = 'none';
       bedroomNightVideo.style.display = 'block';
