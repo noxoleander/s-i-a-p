@@ -1312,13 +1312,20 @@
   function showNote(){ clearAllViewClasses(); revealView('note'); switchTrack(bgmHome); enterNotePage(); currentView = 'note'; }
 
   function goBack(){
+    var fromArtifact = (currentView === 'artifact-1' || currentView === 'artifact-2' || currentView === 'artifact-3' || currentView === 'note');
     var prev = navStack.pop();
     switch(prev){
       case 'secret': showSecret(); break;
       case 'yes': showYes(); break;
       case 'no': showNo(); break;
       case 'perf': showPerf(); break;
-      case 'please': showPlease(); break;
+      case 'please':
+        showPlease();
+        if(fromArtifact){
+          pleaseMsgIndex = pleasePhrases.length;
+          revealPleaseArtifacts();
+        }
+        break;
       case 'artifact-1': showArtifact('1'); break;
       case 'artifact-2': showArtifact('2'); break;
       case 'artifact-3': showArtifact('3'); break;
@@ -1656,7 +1663,7 @@
       if(L.x < BOX){ L.x = BOX; L.vx = Math.abs(L.vx); }
       if(L.x > W - BOX){ L.x = W - BOX; L.vx = -Math.abs(L.vx); }
       if(L.y < BOX){ L.y = BOX; L.vy = Math.abs(L.vy); }
-      if(L.y > H - BOX){ L.y = H - BOX; L.vy = -Math.abs(L.vy); } // FIX: Changed L.vx to L.vy
+      if(L.y > H - BOX){ L.y = H - BOX; L.vy = -Math.abs(L.vy); }
       L.el.style.transform = 'translate(' + L.x + 'px,' + L.y + 'px)';
     }
     updatePortalState();
