@@ -993,9 +993,9 @@
       <rect class="resolution-hitbox" data-zone="22" x="1121" y="667" width="142" height="107" rx="12" ry="12"></rect>
     </svg>
   </div>
-  <button type="button" id="resolution-light-toggle">turn the light on</button>
+  <button type="button" id="resolution-light-toggle" style="display:none;">turn the light on</button>
   <p id="resolution-caption"></p>
-  <a class="back" href="#" id="back-link-resolution">← retour</a>
+  <a class="back" href="#" id="back-link-resolution" style="display:none;">← retour</a>
 </div>
 
 <div id="page-end">
@@ -1314,10 +1314,8 @@
     bCaption.style.display = 'none'; bCaption.textContent = '';
     bedroomLightOn = false;
     bedroomHasVisitedDay = false;
-    document.getElementById('bedroom-light-toggle').style.display = 'block';
-    document.getElementById('bedroom-light-toggle').style.pointerEvents = 'auto';
-    document.getElementById('back-link-bedroom').style.display = 'block';
-    document.getElementById('back-link-bedroom').style.pointerEvents = 'auto';
+    document.getElementById('bedroom-light-toggle').style.display = 'none';
+    document.getElementById('back-link-bedroom').style.display = 'none';
     var sNightBed = document.getElementById('son-night-bedroom');
     sNightBed.pause(); sNightBed.currentTime = 0;
     var sDayBed = document.getElementById('son-bedroom');
@@ -1338,10 +1336,8 @@
     rDayVid.pause(); rDayStage.style.display = 'none';
     rCaption.style.display = 'none'; rCaption.textContent = '';
     resolutionLightOn = false;
-    document.getElementById('resolution-light-toggle').style.display = 'block';
-    document.getElementById('resolution-light-toggle').style.pointerEvents = 'auto';
-    document.getElementById('back-link-resolution').style.display = 'block';
-    document.getElementById('back-link-resolution').style.pointerEvents = 'auto';
+    document.getElementById('resolution-light-toggle').style.display = 'none';
+    document.getElementById('back-link-resolution').style.display = 'none';
     var sRes = document.getElementById('son-resolution');
     if(currentTrack === sRes){ currentTrack = null; }
     sRes.pause(); sRes.currentTime = 0;
@@ -1619,6 +1615,7 @@
   var resolutionHitboxesEl = document.getElementById('resolution-hitboxes');
   var resolutionCaptionEl = document.getElementById('resolution-caption');
   var resolutionLightBtn = document.getElementById('resolution-light-toggle');
+  var resolutionBackLink = document.getElementById('back-link-resolution');
   var sonNightBedroom = document.getElementById('son-night-bedroom');
   var sonBedroom = document.getElementById('son-bedroom');
   var sonResolution = document.getElementById('son-resolution');
@@ -1725,10 +1722,8 @@
     bedroomFadeOverlayEl.style.transition = 'none';
     bedroomFadeOverlayEl.style.opacity = '0';
     bedroomFadeOverlayEl.style.display = 'none';
-    bedroomLightBtn.style.display = 'block';
-    bedroomLightBtn.style.pointerEvents = 'auto';
-    bedroomBackLink.style.display = 'block';
-    bedroomBackLink.style.pointerEvents = 'auto';
+    bedroomLightBtn.style.pointerEvents = '';
+    bedroomBackLink.style.pointerEvents = '';
   }
 
   function startBedroomSleepSequence(){
@@ -1784,6 +1779,8 @@
     bedroomLightOn = false;
     bedroomHasVisitedDay = false;
     bedroomLightBtn.textContent = 'turn the light on';
+    bedroomLightBtn.style.display = 'block';
+    bedroomBackLink.style.display = 'block';
     hideBedroomCaption();
     bedroomDayVideo.pause();
     bedroomDayStage.style.display = 'none';
@@ -1826,6 +1823,8 @@
   function enterResolutionPage(){
     resolutionLightOn = false;
     resolutionLightBtn.textContent = 'turn the light on';
+    resolutionLightBtn.style.display = 'block';
+    resolutionBackLink.style.display = 'block';
     hideResolutionCaption();
     resolutionDayVideo.pause();
     resolutionDayStage.style.display = 'none';
