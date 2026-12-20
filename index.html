@@ -54,7 +54,7 @@
 
   #secret-view, #view-yes, #view-no, #page-perf, #page-please,
   #page-artlife, #page-artifact-2, #page-artifact-3, #page-being, #page-here, #page-clefs,
-  #page-thesurface, #page-ofstone, #page-bedroom, #page-nightmare, #page-resolution {
+  #page-thesurface, #page-ofstone, #page-bedroom, #page-nightmare, #page-resolution, #page-end {
     position:fixed;
     inset:0;
     z-index:3;
@@ -272,15 +272,17 @@
     z-index:0;
   }
 
-  /* PAGE BEDROOM - BLOC VIDEO + HITBOXES SOLIDAIRES */
-  #bedroom-day-stage{
+  /* PAGES BEDROOM & RESOLUTION - BLOC VIDEO + HITBOXES SOLIDAIRES */
+  #bedroom-day-stage,
+  #resolution-day-stage{
     position:absolute;
     top:50%; left:50%;
     transform:translate(-50%, -50%);
     z-index:0;
     display:none;
   }
-  #page-bedroom #bedroom-day-video{
+  #page-bedroom #bedroom-day-video,
+  #page-resolution #resolution-day-video{
     position:absolute;
     top:0; left:0;
     width:100%; height:100%;
@@ -290,7 +292,8 @@
     z-index:0;
     pointer-events:none;
   }
-  #bedroom-hitboxes{
+  #bedroom-hitboxes,
+  #resolution-hitboxes{
     position:absolute;
     inset:0;
     width:100%;
@@ -298,18 +301,21 @@
     z-index:1;
     pointer-events:none;
   }
-  .bedroom-hitbox{
+  .bedroom-hitbox,
+  .resolution-hitbox{
     fill:rgba(0,0,0,0);
     stroke:none;
     pointer-events:all;
     cursor:pointer;
   }
-  #bedroom-hitboxes.debug .bedroom-hitbox{
+  #bedroom-hitboxes.debug .bedroom-hitbox,
+  #resolution-hitboxes.debug .resolution-hitbox{
     fill:rgba(255,0,0,0.32);
     stroke:#ff0000;
     stroke-width:2;
   }
-  #bedroom-caption{
+  #bedroom-caption,
+  #resolution-caption{
     position:absolute;
     left:50%;
     bottom:4.5%;
@@ -355,7 +361,8 @@
     display:none;
   }
 
-  #bedroom-light-toggle{
+  #bedroom-light-toggle,
+  #resolution-light-toggle{
     position:absolute;
     top:5%;
     left:50%;
@@ -373,7 +380,8 @@
     transition:opacity .2s;
     text-align:center;
   }
-  #bedroom-light-toggle:hover{ opacity:1; }
+  #bedroom-light-toggle:hover,
+  #resolution-light-toggle:hover{ opacity:1; }
 
   #nightmare-wakeup-btn{
     position:absolute;
@@ -445,6 +453,7 @@
   body.v-bedroom #page-bedroom{ opacity:1; pointer-events:auto; }
   body.v-nightmare #page-nightmare{ opacity:1; pointer-events:auto; }
   body.v-resolution #page-resolution{ opacity:1; pointer-events:auto; }
+  body.v-end #page-end{ opacity:1; pointer-events:auto; }
 
   #page-note{
     position:fixed;
@@ -586,7 +595,8 @@
   #page-thesurface .back,
   #page-ofstone .back,
   #page-bedroom .back,
-  #page-resolution .back {
+  #page-resolution .back,
+  #page-end .back {
     position:absolute;
     bottom:0; left:0;
     z-index:10;
@@ -825,6 +835,10 @@
 <audio id="sfx-bedroom-4" preload="auto"><source src="sfx-bedroom.4.mp3" type="audio/mpeg"></audio>
 <audio id="sfx-bedroom-22" preload="auto"><source src="sfx-bedroom.22.mp3" type="audio/mpeg"></audio>
 
+<!-- SONS RESOLUTION -->
+<audio id="son-resolution" loop preload="auto"><source src="son.resolution.mp3" type="audio/mpeg"></audio>
+<audio id="sfx-horse" preload="auto"><source src="sfx.horse.mp3" type="audio/mpeg"></audio>
+
 <div id="secret-view">
   <video autoplay muted loop playsinline><source src="video-suite.mp4" type="video/mp4"></video>
   <div class="options" id="yesno-options">
@@ -951,8 +965,41 @@
 </div>
 
 <div id="page-resolution">
-  <video id="resolution-video" muted loop playsinline preload="auto"><source src="resolution.mp4" type="video/mp4"></video>
+  <video id="resolution-night-video" muted loop playsinline preload="auto"><source src="night.resolution.mp4" type="video/mp4"></video>
+  <div id="resolution-day-stage">
+    <video id="resolution-day-video" muted loop playsinline preload="auto"><source src="resolution.mp4" type="video/mp4"></video>
+    <svg id="resolution-hitboxes" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+      <rect class="resolution-hitbox" data-zone="1" x="755" y="0" width="483" height="290"></rect>
+      <polygon class="resolution-hitbox" data-zone="2" points="914,297 935,294 956,304 977,326 989,348 989,372 972,392 962,405 967,520 976,650 982,705 992,712 1008,690 1028,648 1046,636 1060,646 1069,680 1072,718 1066,762 1062,790 1069,825 1078,875 1080,925 1074,968 1055,1005 1026,1035 992,1060 958,1080 900,1080 875,1062 846,1035 828,1000 818,955 818,905 828,855 842,815 845,790 839,760 837,725 844,695 856,686 872,698 892,725 910,742 920,735 930,690 936,560 942,435 938,408 922,396 912,378 916,358 926,342 910,326 910,308"></polygon>
+      <polygon class="resolution-hitbox" data-zone="3" points="1334,270 1352,270 1376,282 1400,302 1415,330 1416,365 1406,392 1399,412 1395,480 1393,565 1396,590 1412,578 1432,572 1449,582 1455,608 1448,635 1436,655 1446,685 1463,725 1468,768 1460,810 1440,845 1412,866 1375,878 1332,875 1296,858 1270,825 1258,782 1258,735 1270,690 1290,658 1288,638 1290,616 1306,608 1325,614 1342,598 1352,520 1358,430 1356,392 1342,376 1332,356 1338,336 1332,304 1330,280"></polygon>
+      <rect class="resolution-hitbox" data-zone="4" x="1000" y="329" width="321" height="79"></rect>
+      <rect class="resolution-hitbox" data-zone="5" x="1223" y="410" width="102" height="111"></rect>
+      <rect class="resolution-hitbox" data-zone="6" x="1265" y="564" width="43" height="44"></rect>
+      <rect class="resolution-hitbox" data-zone="7" x="288" y="180" width="365" height="309"></rect>
+      <rect class="resolution-hitbox" data-zone="8" x="444" y="497" width="126" height="86"></rect>
+      <rect class="resolution-hitbox" data-zone="9" x="530" y="593" width="61" height="76"></rect>
+      <rect class="resolution-hitbox" data-zone="10" x="645" y="595" width="110" height="76"></rect>
+      <rect class="resolution-hitbox" data-zone="11" x="563" y="778" width="109" height="135"></rect>
+      <rect class="resolution-hitbox" data-zone="12" x="747" y="892" width="44" height="151"></rect>
+      <rect class="resolution-hitbox" data-zone="13" x="232" y="737" width="156" height="224"></rect>
+      <circle class="resolution-hitbox" data-zone="14" cx="263" cy="670" r="24"></circle>
+      <rect class="resolution-hitbox" data-zone="15" x="743" y="365" width="94" height="135"></rect>
+      <rect class="resolution-hitbox" data-zone="16" x="1292" y="149" width="123" height="90"></rect>
+      <rect class="resolution-hitbox" data-zone="17" x="1457" y="149" width="108" height="151"></rect>
+      <rect class="resolution-hitbox" data-zone="18" x="1344" y="0" width="217" height="113"></rect>
+      <rect class="resolution-hitbox" data-zone="19" x="1459" y="354" width="104" height="73"></rect>
+      <polygon class="resolution-hitbox" data-zone="20" points="1444,427 1567,443 1551,529 1544,531 1542,596 1473,590 1475,531 1428,528"></polygon>
+      <polygon class="resolution-hitbox" data-zone="21" points="1574,432 1582,430 1592,446 1607,495 1632,452 1646,463 1653,472 1642,505 1622,540 1606,588 1597,650 1586,725 1577,795 1558,868 1542,922 1532,945 1492,947 1462,942 1457,928 1472,875 1492,825 1515,765 1532,705 1546,650 1562,585 1576,530 1581,490 1572,452"></polygon>
+      <rect class="resolution-hitbox" data-zone="22" x="1121" y="667" width="142" height="107" rx="12" ry="12"></rect>
+    </svg>
+  </div>
+  <button type="button" id="resolution-light-toggle">turn the light on</button>
+  <p id="resolution-caption"></p>
   <a class="back" href="#" id="back-link-resolution">← retour</a>
+</div>
+
+<div id="page-end">
+  <a class="back" href="#" id="back-link-end">← retour</a>
 </div>
 
 <div id="page-perf">
@@ -1123,7 +1170,11 @@
   }
 
   buildLetters();
-  window.addEventListener('resize', function(){ W = innerWidth; H = innerHeight; syncBedroomDayStage(); });
+  window.addEventListener('resize', function(){
+    W = innerWidth; H = innerHeight;
+    syncBedroomDayStage();
+    syncResolutionDayStage();
+  });
 
   var solvedSublime = false;
   var solvedPlease = false;
@@ -1219,11 +1270,12 @@
     'ofstone': document.getElementById('page-ofstone'),
     'bedroom': document.getElementById('page-bedroom'),
     'nightmare': document.getElementById('page-nightmare'),
-    'resolution': document.getElementById('page-resolution')
+    'resolution': document.getElementById('page-resolution'),
+    'end': document.getElementById('page-end')
   };
 
   function clearAllViewClasses(){
-    document.body.classList.remove('opened', 'v-secret', 'v-yes', 'v-no', 'v-perf', 'v-please', 'v-artifact-1', 'v-artifact-2', 'v-artifact-3', 'v-note', 'v-being', 'v-here', 'v-clefs', 'v-thesurface', 'v-ofstone', 'v-bedroom', 'v-nightmare', 'v-resolution');
+    document.body.classList.remove('opened', 'v-secret', 'v-yes', 'v-no', 'v-perf', 'v-please', 'v-artifact-1', 'v-artifact-2', 'v-artifact-3', 'v-note', 'v-being', 'v-here', 'v-clefs', 'v-thesurface', 'v-ofstone', 'v-bedroom', 'v-nightmare', 'v-resolution', 'v-end');
     Object.keys(allViewEls).forEach(function(key){
       var el = allViewEls[key];
       el.style.opacity = '0'; el.style.pointerEvents = 'none';
@@ -1278,8 +1330,21 @@
     nWakeBtn.style.display = 'none';
 
     // Reset Resolution
-    var rVid = document.getElementById('resolution-video');
-    rVid.pause(); rVid.currentTime = 0;
+    var rNightVid = document.getElementById('resolution-night-video');
+    var rDayStage = document.getElementById('resolution-day-stage');
+    var rDayVid = document.getElementById('resolution-day-video');
+    var rCaption = document.getElementById('resolution-caption');
+    rNightVid.pause(); rNightVid.style.display = 'none';
+    rDayVid.pause(); rDayStage.style.display = 'none';
+    rCaption.style.display = 'none'; rCaption.textContent = '';
+    resolutionLightOn = false;
+    document.getElementById('resolution-light-toggle').style.display = 'block';
+    document.getElementById('resolution-light-toggle').style.pointerEvents = 'auto';
+    document.getElementById('back-link-resolution').style.display = 'block';
+    document.getElementById('back-link-resolution').style.pointerEvents = 'auto';
+    var sRes = document.getElementById('son-resolution');
+    if(currentTrack === sRes){ currentTrack = null; }
+    sRes.pause(); sRes.currentTime = 0;
 
     // Reset Clefs (Visuel uniquement, clefsIndex est préservé pour le retour en arrière)
     var clefVid = document.getElementById('clefs-bg-video');
@@ -1534,7 +1599,7 @@
   document.getElementById('back-link-thesurface').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
   document.getElementById('back-link-ofstone').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
 
-  /* ---------------- BEDROOM, NIGHTMARE & RESOLUTION LOGIC ---------------- */
+  /* ---------------- BEDROOM, NIGHTMARE, RESOLUTION & END LOGIC ---------------- */
   var pageBedroomEl = document.getElementById('page-bedroom');
   var bedroomNightVideo = document.getElementById('bedroom-night-video');
   var bedroomDayStage = document.getElementById('bedroom-day-stage');
@@ -1547,12 +1612,20 @@
   var bedroomBackLink = document.getElementById('back-link-bedroom');
   var nightmareVideo = document.getElementById('nightmare-video');
   var nightmareWakeupBtn = document.getElementById('nightmare-wakeup-btn');
-  var resolutionVideo = document.getElementById('resolution-video');
+  var pageResolutionEl = document.getElementById('page-resolution');
+  var resolutionNightVideo = document.getElementById('resolution-night-video');
+  var resolutionDayStage = document.getElementById('resolution-day-stage');
+  var resolutionDayVideo = document.getElementById('resolution-day-video');
+  var resolutionHitboxesEl = document.getElementById('resolution-hitboxes');
+  var resolutionCaptionEl = document.getElementById('resolution-caption');
+  var resolutionLightBtn = document.getElementById('resolution-light-toggle');
   var sonNightBedroom = document.getElementById('son-night-bedroom');
   var sonBedroom = document.getElementById('son-bedroom');
+  var sonResolution = document.getElementById('son-resolution');
   var sfxBedroomOn = document.getElementById('switch-sfx-3');
   var sfxBedroomOff = document.getElementById('switch-sfx-4');
   var sfxBedroomDefault = document.getElementById('sfx-bedroom');
+  var sfxHorse = document.getElementById('sfx-horse');
   var sfxBedroomSpecial = {
     '2': document.getElementById('sfx-bedroom-2'),
     '3': document.getElementById('sfx-bedroom-3'),
@@ -1586,9 +1659,11 @@
   var bedroomLightOn = false;
   var bedroomHasVisitedDay = false;
   var bedroomSleepTimers = [];
+  var resolutionLightOn = false;
 
   sonNightBedroom.volume = 0.6;
   sonBedroom.volume = 0.6;
+  sonResolution.volume = 0.6;
 
   function syncBedroomDayStage(){
     var vw = bedroomDayVideo.videoWidth || 16;
@@ -1611,9 +1686,35 @@
   bedroomDayVideo.addEventListener('loadedmetadata', syncBedroomDayStage);
   syncBedroomDayStage();
 
+  function syncResolutionDayStage(){
+    var vw = resolutionDayVideo.videoWidth || 16;
+    var vh = resolutionDayVideo.videoHeight || 9;
+    var winW = window.innerWidth;
+    var winH = window.innerHeight;
+    var videoRatio = vw / vh;
+    var winRatio = winW / winH;
+    var w, h;
+    if(winRatio > videoRatio){
+      w = winW;
+      h = winW / videoRatio;
+    } else {
+      h = winH;
+      w = winH * videoRatio;
+    }
+    resolutionDayStage.style.width = w + 'px';
+    resolutionDayStage.style.height = h + 'px';
+  }
+  resolutionDayVideo.addEventListener('loadedmetadata', syncResolutionDayStage);
+  syncResolutionDayStage();
+
   function hideBedroomCaption(){
     bedroomCaptionEl.style.display = 'none';
     bedroomCaptionEl.textContent = '';
+  }
+
+  function hideResolutionCaption(){
+    resolutionCaptionEl.style.display = 'none';
+    resolutionCaptionEl.textContent = '';
   }
 
   function cancelBedroomSleepSequence(){
@@ -1722,13 +1823,30 @@
     showResolution();
   });
 
+  function enterResolutionPage(){
+    resolutionLightOn = false;
+    resolutionLightBtn.textContent = 'turn the light on';
+    hideResolutionCaption();
+    resolutionDayVideo.pause();
+    resolutionDayStage.style.display = 'none';
+    resolutionNightVideo.style.display = 'block';
+    resolutionNightVideo.currentTime = 0;
+    resolutionNightVideo.play().catch(function(){});
+    switchTrack(sonResolution);
+  }
+
   function showResolution(){
     clearAllViewClasses();
-    silenceAmbient();
     revealView('resolution');
+    enterResolutionPage();
     currentView = 'resolution';
-    resolutionVideo.currentTime = 0;
-    resolutionVideo.play().catch(function(){});
+  }
+
+  function showEnd(){
+    clearAllViewClasses();
+    silenceAmbient();
+    revealView('end');
+    currentView = 'end';
   }
 
   bedroomLightBtn.addEventListener('click', function(e){
@@ -1764,6 +1882,34 @@
     }
   });
 
+  resolutionLightBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    if(!resolutionLightOn){
+      resolutionLightOn = true;
+      resolutionLightBtn.textContent = 'turn the light off';
+      hideResolutionCaption();
+      if(soundOn) sfxBedroomOn.cloneNode(true).play().catch(function(){});
+      resolutionNightVideo.pause();
+      resolutionNightVideo.style.display = 'none';
+      syncResolutionDayStage();
+      resolutionDayStage.style.display = 'block';
+      resolutionDayVideo.currentTime = 0;
+      resolutionDayVideo.play().catch(function(){});
+      switchTrack(sonResolution);
+    } else {
+      resolutionLightOn = false;
+      resolutionLightBtn.textContent = 'turn the light on';
+      hideResolutionCaption();
+      if(soundOn) sfxBedroomOff.cloneNode(true).play().catch(function(){});
+      resolutionDayVideo.pause();
+      resolutionDayStage.style.display = 'none';
+      resolutionNightVideo.style.display = 'block';
+      resolutionNightVideo.currentTime = 0;
+      resolutionNightVideo.play().catch(function(){});
+      switchTrack(sonResolution);
+    }
+  });
+
   document.querySelectorAll('.bedroom-hitbox').forEach(function(shape){
     shape.addEventListener('click', function(e){
       if(!bedroomLightOn) return;
@@ -1785,10 +1931,44 @@
     });
   });
 
+  document.querySelectorAll('.resolution-hitbox').forEach(function(shape){
+    shape.addEventListener('click', function(e){
+      if(!resolutionLightOn) return;
+      e.stopPropagation();
+      var zoneId = shape.getAttribute('data-zone');
+      if(zoneId === '22'){
+        if(soundOn && sfxHorse){
+          var horseClip = sfxHorse.cloneNode(true);
+          horseClip.volume = 0.8;
+          horseClip.play().catch(function(){});
+        }
+        navStack.push(currentView);
+        showEnd();
+        return;
+      }
+      resolutionCaptionEl.textContent = '...';
+      resolutionCaptionEl.style.display = 'block';
+      if(soundOn){
+        var baseSfx = sfxBedroomSpecial[zoneId] || sfxBedroomDefault;
+        if(baseSfx){
+          var clip = baseSfx.cloneNode(true);
+          clip.volume = 0.8;
+          clip.play().catch(function(){});
+        }
+      }
+    });
+  });
+
   pageBedroomEl.addEventListener('click', function(e){
     if(!bedroomLightOn) return;
     if(e.target.closest && (e.target.closest('.back') || e.target.closest('#bedroom-light-toggle') || e.target.closest('.bedroom-hitbox'))) return;
     hideBedroomCaption();
+  });
+
+  pageResolutionEl.addEventListener('click', function(e){
+    if(!resolutionLightOn) return;
+    if(e.target.closest && (e.target.closest('.back') || e.target.closest('#resolution-light-toggle') || e.target.closest('.resolution-hitbox'))) return;
+    hideResolutionCaption();
   });
 
 
@@ -1849,6 +2029,7 @@
       case 'bedroom': showBedroom(); break;
       case 'nightmare': showNightmare(); break;
       case 'resolution': showResolution(); break;
+      case 'end': showEnd(); break;
       default: goHome();
     }
   }
@@ -1864,6 +2045,7 @@
   document.getElementById('back-link-clefs').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
   document.getElementById('back-link-bedroom').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
   document.getElementById('back-link-resolution').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
+  document.getElementById('back-link-end').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
 
   document.getElementById('msg-being').addEventListener('click', function(){ navStack.push(currentView); showBeing(); });
   document.getElementById('msg-here').addEventListener('click', function(){ navStack.push(currentView); showHere(); });
@@ -2499,7 +2681,9 @@
     if(e.key === 'v'){ solvedBed = true; goHome(); navStack.push('home'); showBedroom(); }
     if(e.key === 't'){ solvedBed = true; goHome(); navStack.push('home'); navStack.push('bedroom'); showNightmare(); }
     if(e.key === 'r'){ solvedBed = true; goHome(); navStack.push('home'); navStack.push('bedroom'); showResolution(); }
+    if(e.key === 'e'){ solvedBed = true; goHome(); navStack.push('home'); navStack.push('bedroom'); navStack.push('resolution'); showEnd(); }
     if(e.key === 'h' && currentView === 'bedroom' && bedroomLightOn){ bedroomHitboxesEl.classList.toggle('debug'); }
+    if(e.key === 'h' && currentView === 'resolution' && resolutionLightOn){ resolutionHitboxesEl.classList.toggle('debug'); }
   });
 })();
 </script>
