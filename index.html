@@ -216,6 +216,38 @@
     display:none;
   }
 
+  /* PAGE AFTERLIFE */
+  #afterlife-img{
+    width:33.33vh;
+    height:33.33vh;
+    max-width:85vw;
+    max-height:85vw;
+    object-fit:contain;
+    display:none;
+    opacity:0;
+    pointer-events:none;
+    z-index:1;
+  }
+  #afterlife-forget-btn{
+    position:absolute;
+    left:50%;
+    bottom:10%;
+    transform:translateX(-50%);
+    z-index:5;
+    background:transparent;
+    border:none;
+    padding:0;
+    font-family:Arial, sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    color:var(--letter-color);
+    cursor:pointer;
+    opacity:.85;
+    transition:opacity .2s;
+    display:none;
+  }
+  #afterlife-forget-btn:hover{ opacity:1; }
+
   /* PAGE BEING - LOGIQUE CADRE ET LAMPE */
   #page-being {
     background: #000;
@@ -1187,6 +1219,8 @@
 </div>
 
 <div id="page-afterlife">
+  <img id="afterlife-img" src="pochette.jpg" alt="">
+  <button type="button" id="afterlife-forget-btn">forget</button>
   <a class="back" href="#" id="back-link-afterlife">← retour</a>
 </div>
 
@@ -1531,8 +1565,9 @@
     if(currentTrack === sRes){ currentTrack = null; }
     sRes.pause(); sRes.currentTime = 0;
 
-    // Reset End
+    // Reset End & Afterlife
     resetEndPage();
+    resetAfterlifePage();
 
     // Reset Clefs (Visuel uniquement, clefsIndex est préservé pour le retour en arrière)
     var clefVid = document.getElementById('clefs-bg-video');
@@ -2581,11 +2616,44 @@
     endVid1El.play().catch(function(){});
   }
 
+  var afterlifeImgEl = document.getElementById('afterlife-img');
+  var afterlifeForgetBtn = document.getElementById('afterlife-forget-btn');
+  var afterlifeTimers = [];
+
+  function resetAfterlifePage(){
+    afterlifeTimers.forEach(function(id){ clearTimeout(id); });
+    afterlifeTimers = [];
+    afterlifeForgetBtn.style.display = 'none';
+    afterlifeImgEl.style.transition = 'none';
+    afterlifeImgEl.style.opacity = '0';
+    afterlifeImgEl.style.display = 'none';
+  }
+
+  function enterAfterlifePage(){
+    resetAfterlifePage();
+    afterlifeImgEl.style.display = 'block';
+    void afterlifeImgEl.offsetWidth;
+    afterlifeImgEl.style.transition = 'opacity 5s linear';
+    afterlifeImgEl.style.opacity = '1';
+
+    afterlifeTimers.push(setTimeout(function(){
+      if(currentView === 'afterlife'){
+        afterlifeForgetBtn.style.display = 'block';
+      }
+    }, 7000));
+  }
+
+  afterlifeForgetBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    goHome();
+  });
+
   function showAfterlife(){
     clearAllViewClasses();
     silenceAmbient();
     revealView('afterlife');
     currentView = 'afterlife';
+    enterAfterlifePage();
   }
 
   bedroomLightBtn.addEventListener('click', function(e){
@@ -3429,6 +3497,7 @@
     if(e.key === 'r'){ solvedBed = true; goHome(); navStack.push('home'); navStack.push('bedroom'); showResolution(); }
     if(e.key === 'e'){ solvedBed = true; goHome(); navStack.push('home'); navStack.push('bedroom'); navStack.push('resolution'); showEnd(); }
     if(e.key === 'y'){ solvedBed = true; goHome(); navStack.push('home'); navStack.push('bedroom'); navStack.push('resolution'); showEndAfterName(); }
+    if(e.key === 'a'){ solvedBed = true; goHome(); navStack.push('home'); navStack.push('bedroom'); navStack.push('resolution'); navStack.push('end'); showAfterlife(); }
     if(e.key === 'h' && currentView === 'bedroom' && bedroomLightOn){ bedroomHitboxesEl.classList.toggle('debug'); }
     if(e.key === 'h' && currentView === 'resolution' && resolutionLightOn){ resolutionHitboxesEl.classList.toggle('debug'); }
   });
