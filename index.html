@@ -183,8 +183,8 @@
   }
   #end-st-1{ left:5%; top:50%; transform:translateY(-50%); }
   #end-st-2{ right:5%; top:50%; transform:translateY(-50%); }
-  #end-st-3{ top:5%; left:50%; transform:translateX(-50%); }
-  #end-st-4{ bottom:5%; left:50%; transform:translateX(-50%); }
+  #end-st-3{ top:-10vmin; left:50%; transform:translateX(-50%); }
+  #end-st-4{ bottom:-10vmin; left:50%; transform:translateX(-50%); }
 
   #end-st-5{ left:5%; top:50%; transform:translateY(-50%); }
   #end-st-6{ right:5%; top:50%; transform:translateY(-50%); }
@@ -194,6 +194,17 @@
   #end-st-10{ top:5%; right:5%; }
   #end-st-11{ bottom:5%; left:5%; }
   #end-st-12{ bottom:5%; right:5%; }
+
+  #end-siap-img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    pointer-events:none;
+    display:none;
+    z-index:5;
+  }
 
   #end-fade-overlay{
     position:absolute;
@@ -1160,6 +1171,8 @@
   <img id="end-st-11" class="end-st-img" src="st7.png" alt="">
   <img id="end-st-12" class="end-st-img" src="st7.png" alt="">
 
+  <img id="end-siap-img" src="siap.png" alt="">
+
   <p id="end-question">Who are you?</p>
   <input type="text" id="end-input" autocomplete="off" spellcheck="false">
   <button type="button" id="end-submit">enter</button>
@@ -2031,6 +2044,7 @@
   var endSecretSkipBtn = document.getElementById('end-secret-skip');
   var endVid1El = document.getElementById('end-vid-1');
   var endVid2El = document.getElementById('end-vid-2');
+  var endSiapImgEl = document.getElementById('end-siap-img');
   var endFadeOverlayEl = document.getElementById('end-fade-overlay');
   var endBackLinkEl = document.getElementById('back-link-end');
 
@@ -2059,6 +2073,8 @@
   var endSecretFinished = false;
   var endCanClickPhase2 = false;
   var endPhase2Step = 0;
+  var endSiapShown = false;
+  var endCanClickSiap = false;
   var endFadingOut = false;
 
   var endAudioCtx = null;
@@ -2072,7 +2088,7 @@
   var endStemLoadPromise = null;
   var endStemSessionId = 0;
   var endStemFiles = ['son-st1.mp3', 'son-st2.mp3', 'son-st3.mp3', 'son-st4.mp3', 'son-st5.mp3', 'son-st6.mp3', 'son-st7.mp3'];
-  var endStemTargetVol = 0.6;
+  var endStemTargetVol = 0.755;
   var endFallbackAudios = [
     document.getElementById('son-st1-fallback'),
     document.getElementById('son-st2-fallback'),
@@ -2279,6 +2295,8 @@
     endSecretFinished = false;
     endCanClickPhase2 = false;
     endPhase2Step = 0;
+    endSiapShown = false;
+    endCanClickSiap = false;
     endFadingOut = false;
 
     stopEndStems();
@@ -2301,6 +2319,7 @@
 
     endStImgs.forEach(function(img){ if(img) img.style.display = 'none'; });
     endPhase2Imgs.forEach(function(img){ if(img) img.style.display = 'none'; });
+    endSiapImgEl.style.display = 'none';
 
     endVid1El.style.transition = 'none';
     endVid1El.style.opacity = '0';
@@ -2409,6 +2428,7 @@
     if(endFadingOut) return;
     endFadingOut = true;
     endCanClickPhase2 = false;
+    endCanClickSiap = false;
     endBackLinkEl.style.pointerEvents = 'none';
 
     fadeOutAllEndStems10s();
@@ -2460,6 +2480,11 @@
       return;
     }
 
+    if(endCanClickSiap){
+      startEndFadeOutToAfterlife();
+      return;
+    }
+
     if(!endCanClickPhase2 || endPhase2Step >= 8) return;
     var p2Index = endPhase2Step;
     endPhase2Step++;
@@ -2473,7 +2498,14 @@
     else if(p2Index === 2 && endStemStarted){ fadeInEndStem(6); }
 
     if(endPhase2Step === 8){
-      startEndFadeOutToAfterlife();
+      endTimers.push(setTimeout(function(){
+        if(currentView === 'end' && !endFadingOut && !endSiapShown){
+          endSiapShown = true;
+          endPhase2Imgs.forEach(function(img){ if(img) img.style.display = 'none'; });
+          endSiapImgEl.style.display = 'block';
+          endCanClickSiap = true;
+        }
+      }, 4000));
     }
   });
 
