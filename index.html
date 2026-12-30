@@ -1,3 +1,26 @@
+parfait.
+maintenant corrigeons des bugs.
+Il y aun bug etrange, une fois etre passé par la page please, avec les 4 artfacts, une fois parti de cette page, les hitbox des 4 artefacts restent, c'est a dire qu'on change de pages mais on peut toujours cliquer sur les artefacts.
+Arrives tu a trouver d'ou provient ce bug, si oui, peut tu le corriger sans rien casser?
+
+Autre chose, dans la page de l'artifact3, celle on ou le texte "i can't recall what a horse...", pour afficher ce texte il faut cliquer sur les lettres. seulements là, c'est en cliquand et relachant le clique que les portions de phrases s'affichent. je voudrait qu'elle s'affiche en clique normal, genre il suffit de cliquer dessus, qu'on maintienne le clique ou non. est-ce clair?
+
+si tu as des questions dis moi
+11:52 PM
+Oui, j'ai trouvé exactement d'où viennent les deux bugs — aucune question nécessaire, tout est clair !
+
+### Pourquoi ça buguait :
+1. **Les hitbox des 4 artefacts qui restaient sur les autres pages :**  
+   Dans le CSS, `.artifact-item` avait `pointer-events: auto;` en permanence. Même quand `#page-please` était cachée (`pointer-events: none`), ses 4 enfants `.artifact-item` forçaient leur propre `pointer-events: auto` par-dessus ! De plus, en quittant `please`, la classe `.show` de `#please-artifacts` n'était pas retirée.  
+   → **Correction :** `.artifact-item` est maintenant désactivée par défaut (`pointer-events: none`), activée **uniquement** quand on est sur `please` (`body.v-please`), et `#please-artifacts` est proprement masqué quand on quitte la page (tout en continuant de réafficher les 4 artefacts normalement quand tu reviens d'un artefact).
+
+2. **Le clic sur les lettres d'artifact 3 (`"I can't recall..."`) :**  
+   Le script attendait que tu **relâches** le clic (`mouseup`) *et* annulait l'action si la souris avait bougé de plus de 5 pixels pendant le clic (ce qui arrivait facilement puisque les lettres flottent).  
+   → **Correction :** Dès que tu cliques sur une lettre (`mousedown` / `touchstart`), elle disparaît tout de suite et affiche la portion de phrase + le son, que tu maintiennes le clic ou non.
+
+Voici ton fichier `.html` complet corrigé :
+
+```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -804,6 +827,9 @@
     height:80px;
     width:auto;
     cursor:pointer;
+    pointer-events:none;
+  }
+  body.v-please #please-artifacts.show .artifact-item{
     pointer-events:auto;
   }
   #page-please .artifact-item video{
@@ -916,6 +942,9 @@
     inset:0;
     z-index:1;
     overflow:hidden;
+  }
+  #stage-killed .letter{
+    cursor:pointer;
   }
 
   #killed-sentence{
@@ -1506,6 +1535,15 @@
     document.getElementById('yes-img').style.pointerEvents = 'none';
     document.getElementById('perf-intro').style.pointerEvents = 'none';
     document.getElementById('artlife-video').pause();
+
+    // Reset Please artifacts
+    document.getElementById('please-artifacts').classList.remove('show');
+    document.getElementById('please-bed-msg').style.display = 'none';
+    document.querySelectorAll('#please-artifacts video').forEach(function(v){
+      v.pause(); v.currentTime = 0;
+    });
+    var revSnd = document.getElementById('artifacts-reveal-sound');
+    if(revSnd){ revSnd.pause(); revSnd.currentTime = 0; }
     
     stopKilledSounds();
     document.getElementById('son-lose').pause();
@@ -3278,28 +3316,13 @@
   }
 
   function attachKilledDrag(el, L){
-    var downX = 0, downY = 0, moved = false; var CLICK_TOLERANCE = 5;
-    function down(clientX, clientY){
-      if(L.frozen) return; L.dragging = true; el.classList.add('dragging');
-      L.dragOffX = clientX - L.x; L.dragOffY = clientY - L.y;
-      downX = clientX; downY = clientY; moved = false;
-    }
-    function move(clientX, clientY){
-      if(!L.dragging) return;
-      if(Math.abs(clientX - downX) > CLICK_TOLERANCE || Math.abs(clientY - downY) > CLICK_TOLERANCE){ moved = true; }
-      var nx = clientX - L.dragOffX; var ny = clientY - L.dragOffY;
-      L.vx = nx - L.x; L.vy = ny - L.y; L.x = nx; L.y = ny;
-    }
-    function up(){
-      if(!L.dragging) return; L.dragging = false; el.classList.remove('dragging');
-      if(!moved){ freezeKilledLetter(L); }
-    }
-    el.addEventListener('mousedown', function(e){ down(e.clientX, e.clientY); e.preventDefault(); });
-    window.addEventListener('mousemove', function(e){ move(e.clientX, e.clientY); });
-    window.addEventListener('mouseup', up);
-    el.addEventListener('touchstart', function(e){ var t = e.touches[0]; down(t.clientX, t.clientY); }, {passive:true});
-    window.addEventListener('touchmove', function(e){ if(L.dragging && e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY); }, {passive:true});
-    window.addEventListener('touchend', up);
+    el.addEventListener('mousedown', function(e){
+      e.preventDefault();
+      freezeKilledLetter(L);
+    });
+    el.addEventListener('touchstart', function(){
+      freezeKilledLetter(L);
+    }, {passive:true});
   }
 
   buildKilledLetters();
