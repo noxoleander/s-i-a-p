@@ -1,26 +1,3 @@
-parfait.
-maintenant corrigeons des bugs.
-Il y aun bug etrange, une fois etre passé par la page please, avec les 4 artfacts, une fois parti de cette page, les hitbox des 4 artefacts restent, c'est a dire qu'on change de pages mais on peut toujours cliquer sur les artefacts.
-Arrives tu a trouver d'ou provient ce bug, si oui, peut tu le corriger sans rien casser?
-
-Autre chose, dans la page de l'artifact3, celle on ou le texte "i can't recall what a horse...", pour afficher ce texte il faut cliquer sur les lettres. seulements là, c'est en cliquand et relachant le clique que les portions de phrases s'affichent. je voudrait qu'elle s'affiche en clique normal, genre il suffit de cliquer dessus, qu'on maintienne le clique ou non. est-ce clair?
-
-si tu as des questions dis moi
-11:52 PM
-Oui, j'ai trouvé exactement d'où viennent les deux bugs — aucune question nécessaire, tout est clair !
-
-### Pourquoi ça buguait :
-1. **Les hitbox des 4 artefacts qui restaient sur les autres pages :**  
-   Dans le CSS, `.artifact-item` avait `pointer-events: auto;` en permanence. Même quand `#page-please` était cachée (`pointer-events: none`), ses 4 enfants `.artifact-item` forçaient leur propre `pointer-events: auto` par-dessus ! De plus, en quittant `please`, la classe `.show` de `#please-artifacts` n'était pas retirée.  
-   → **Correction :** `.artifact-item` est maintenant désactivée par défaut (`pointer-events: none`), activée **uniquement** quand on est sur `please` (`body.v-please`), et `#please-artifacts` est proprement masqué quand on quitte la page (tout en continuant de réafficher les 4 artefacts normalement quand tu reviens d'un artefact).
-
-2. **Le clic sur les lettres d'artifact 3 (`"I can't recall..."`) :**  
-   Le script attendait que tu **relâches** le clic (`mouseup`) *et* annulait l'action si la souris avait bougé de plus de 5 pixels pendant le clic (ce qui arrivait facilement puisque les lettres flottent).  
-   → **Correction :** Dès que tu cliques sur une lettre (`mousedown` / `touchstart`), elle disparaît tout de suite et affiche la portion de phrase + le son, que tu maintiennes le clic ou non.
-
-Voici ton fichier `.html` complet corrigé :
-
-```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
