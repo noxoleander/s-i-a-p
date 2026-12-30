@@ -73,7 +73,8 @@
   }
 
   /* PAGE END */
-  #end-question{
+  #end-question,
+  #end-secret-question{
     position:absolute;
     left:50%;
     top:50%;
@@ -85,9 +86,10 @@
     color:var(--letter-color);
     text-align:center;
     display:none;
-    z-index:2;
+    z-index:6;
   }
-  #end-input{
+  #end-input,
+  #end-secret-input{
     position:absolute;
     left:50%;
     top:calc(50% + 1.2rem);
@@ -106,9 +108,10 @@
     text-align:center;
     outline:none;
     display:none;
-    z-index:2;
+    z-index:6;
   }
-  #end-submit{
+  #end-submit,
+  #end-secret-submit{
     position:absolute;
     left:50%;
     top:calc(50% + 3.9rem);
@@ -124,10 +127,42 @@
     opacity:.85;
     transition:opacity .2s;
     display:none;
-    z-index:2;
+    z-index:6;
   }
-  #end-submit:hover{ opacity:1; }
+  #end-submit:hover,
+  #end-secret-submit:hover{ opacity:1; }
+  #end-secret-skip{
+    position:absolute;
+    left:50%;
+    top:calc(50% + 5.6rem);
+    transform:translateX(-50%);
+    background:transparent;
+    border:none;
+    padding:0;
+    font-family:Arial, sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    color:var(--letter-color);
+    cursor:pointer;
+    opacity:.85;
+    transition:opacity .2s;
+    display:none;
+    z-index:6;
+    white-space:nowrap;
+  }
+  #end-secret-skip:hover{ opacity:1; }
   #end-vid-1{
+    position:static;
+    max-width:50vw;
+    max-height:50vh;
+    width:auto;
+    height:auto;
+    object-fit:contain;
+    display:none;
+    opacity:0;
+    z-index:1;
+  }
+  #end-vid-2{
     position:static;
     max-width:50vw;
     max-height:50vh;
@@ -137,6 +172,19 @@
     display:none;
     z-index:1;
   }
+  .end-st-img{
+    position:absolute;
+    width:25vmin;
+    height:25vmin;
+    object-fit:contain;
+    pointer-events:none;
+    display:none;
+    z-index:4;
+  }
+  #end-st-1{ left:5%; top:50%; transform:translateY(-50%); }
+  #end-st-2{ right:5%; top:50%; transform:translateY(-50%); }
+  #end-st-3{ top:5%; left:50%; transform:translateX(-50%); }
+  #end-st-4{ bottom:5%; left:50%; transform:translateX(-50%); }
 
   /* PAGE BEING - LOGIQUE CADRE ET LAMPE */
   #page-being {
@@ -905,6 +953,12 @@
 <audio id="son-resolution" loop preload="auto"><source src="son.resolution.mp3" type="audio/mpeg"></audio>
 <audio id="sfx-horse" preload="auto"><source src="sfx.horse.mp3" type="audio/mpeg"></audio>
 
+<!-- SONS END (FALLBACK) -->
+<audio id="son-st1-fallback" loop preload="auto"><source src="son-st1.mp3" type="audio/mpeg"></audio>
+<audio id="son-st2-fallback" loop preload="auto"><source src="son-st2.mp3" type="audio/mpeg"></audio>
+<audio id="son-st3-fallback" loop preload="auto"><source src="son-st3.mp3" type="audio/mpeg"></audio>
+<audio id="son-st4-fallback" loop preload="auto"><source src="son-st4.mp3" type="audio/mpeg"></audio>
+
 <div id="secret-view">
   <video autoplay muted loop playsinline><source src="video-suite.mp4" type="video/mp4"></video>
   <div class="options" id="yesno-options">
@@ -1066,9 +1120,22 @@
 
 <div id="page-end">
   <video id="end-vid-1" muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback><source src="end-vid-1.mp4" type="video/mp4"></video>
+  <video id="end-vid-2" muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback><source src="end-vid-2.mp4" type="video/mp4"></video>
+
+  <img id="end-st-1" class="end-st-img" src="st1.png" alt="">
+  <img id="end-st-2" class="end-st-img" src="st2.png" alt="">
+  <img id="end-st-3" class="end-st-img" src="st3.png" alt="">
+  <img id="end-st-4" class="end-st-img" src="st4.png" alt="">
+
   <p id="end-question">Who are you?</p>
   <input type="text" id="end-input" autocomplete="off" spellcheck="false">
   <button type="button" id="end-submit">enter</button>
+
+  <p id="end-secret-question">Please, share a secret to escape</p>
+  <input type="text" id="end-secret-input" autocomplete="off" spellcheck="false">
+  <button type="button" id="end-secret-submit">enter</button>
+  <button type="button" id="end-secret-skip">I don't want to</button>
+
   <a class="back" href="#" id="back-link-end">← retour</a>
 </div>
 
@@ -1914,28 +1981,237 @@
     currentView = 'resolution';
   }
 
+  /* ---------------- PAGE END LOGIC ---------------- */
+  var pageEndEl = document.getElementById('page-end');
   var endQuestionEl = document.getElementById('end-question');
   var endInputEl = document.getElementById('end-input');
   var endSubmitBtn = document.getElementById('end-submit');
+  var endSecretQuestionEl = document.getElementById('end-secret-question');
+  var endSecretInputEl = document.getElementById('end-secret-input');
+  var endSecretSubmitBtn = document.getElementById('end-secret-submit');
+  var endSecretSkipBtn = document.getElementById('end-secret-skip');
   var endVid1El = document.getElementById('end-vid-1');
+  var endVid2El = document.getElementById('end-vid-2');
+  var endStImgs = [
+    document.getElementById('end-st-1'),
+    document.getElementById('end-st-2'),
+    document.getElementById('end-st-3'),
+    document.getElementById('end-st-4')
+  ];
   var endTimers = [];
   var endSubmitted = false;
+  var endSavedName = '';
+  var endCanClickSt = false;
+  var endStStep = 0;
+  var endSecretFinished = false;
+
+  var endAudioCtx = null;
+  var endMasterGain = null;
+  var endStemBuffers = [null, null, null, null];
+  var endStemSources = [null, null, null, null];
+  var endStemGains = [null, null, null, null];
+  var endStemLogicalVols = [0, 0, 0, 0];
+  var endStemStarted = false;
+  var endStemLoadPromise = null;
+  var endStemSessionId = 0;
+  var endStemFiles = ['son-st1.mp3', 'son-st2.mp3', 'son-st3.mp3', 'son-st4.mp3'];
+  var endStemTargetVol = 0.6;
+  var endFallbackAudios = [
+    document.getElementById('son-st1-fallback'),
+    document.getElementById('son-st2-fallback'),
+    document.getElementById('son-st3-fallback'),
+    document.getElementById('son-st4-fallback')
+  ];
+  var endUsingFallback = false;
+
+  function ensureEndAudioCtx(){
+    if(!endAudioCtx){
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if(Ctx){
+        endAudioCtx = new Ctx();
+        endMasterGain = endAudioCtx.createGain();
+        endMasterGain.gain.value = soundOn ? 1 : 0;
+        endMasterGain.connect(endAudioCtx.destination);
+      }
+    }
+    if(endAudioCtx && endAudioCtx.state === 'suspended'){
+      endAudioCtx.resume().catch(function(){});
+    }
+    return endAudioCtx;
+  }
+
+  function preloadEndStems(){
+    var ctx = ensureEndAudioCtx();
+    if(!ctx){
+      endUsingFallback = true;
+      return Promise.resolve();
+    }
+    if(endStemBuffers[0] && endStemBuffers[1] && endStemBuffers[2] && endStemBuffers[3]){
+      return Promise.resolve();
+    }
+    if(endStemLoadPromise) return endStemLoadPromise;
+    endStemLoadPromise = Promise.all(endStemFiles.map(function(url, idx){
+      if(endStemBuffers[idx]) return Promise.resolve();
+      return fetch(url)
+        .then(function(res){
+          if(!res.ok) throw new Error('HTTP ' + res.status);
+          return res.arrayBuffer();
+        })
+        .then(function(buf){ return ctx.decodeAudioData(buf); })
+        .then(function(decoded){ endStemBuffers[idx] = decoded; });
+    })).catch(function(){
+      endUsingFallback = true;
+    });
+    return endStemLoadPromise;
+  }
+
+  function syncEndMasterVolume(){
+    if(endMasterGain && endAudioCtx){
+      endMasterGain.gain.setValueAtTime(soundOn ? 1 : 0, endAudioCtx.currentTime);
+    }
+    if(endUsingFallback){
+      for(var i = 0; i < 4; i++){
+        if(endFallbackAudios[i]){
+          endFallbackAudios[i].volume = soundOn ? endStemLogicalVols[i] : 0;
+        }
+      }
+    }
+  }
+
+  function fadeInEndStem(idx){
+    endStemLogicalVols[idx] = endStemTargetVol;
+    if(!endUsingFallback && endAudioCtx && endStemGains[idx]){
+      var now = endAudioCtx.currentTime;
+      endStemGains[idx].gain.cancelScheduledValues(now);
+      endStemGains[idx].gain.setValueAtTime(endStemGains[idx].gain.value, now);
+      endStemGains[idx].gain.linearRampToValueAtTime(endStemTargetVol, now + 2);
+    } else if(endUsingFallback && endFallbackAudios[idx]){
+      var aud = endFallbackAudios[idx];
+      var startTime = performance.now();
+      var startVol = aud.volume;
+      function stepFade(){
+        if(!endStemStarted) return;
+        var p = Math.min(1, (performance.now() - startTime) / 2000);
+        var cur = startVol + (endStemTargetVol - startVol) * p;
+        endStemLogicalVols[idx] = cur;
+        aud.volume = soundOn ? cur : 0;
+        if(p < 1) requestAnimationFrame(stepFade);
+      }
+      requestAnimationFrame(stepFade);
+    }
+  }
+
+  function startAndActivateFirstStem(){
+    var session = endStemSessionId;
+    var ctx = ensureEndAudioCtx();
+    preloadEndStems().then(function(){
+      if(session !== endStemSessionId || currentView !== 'end') return;
+      if(!endUsingFallback && ctx && endStemBuffers[0] && endStemBuffers[1] && endStemBuffers[2] && endStemBuffers[3]){
+        if(ctx.state === 'suspended'){ ctx.resume().catch(function(){}); }
+        var startAt = ctx.currentTime + 0.05;
+        for(var i = 0; i < 4; i++){
+          var src = ctx.createBufferSource();
+          src.buffer = endStemBuffers[i];
+          src.loop = true;
+          var g = ctx.createGain();
+          g.gain.setValueAtTime(0, startAt);
+          if(i === 0){
+            g.gain.linearRampToValueAtTime(endStemTargetVol, startAt + 2);
+          }
+          src.connect(g);
+          g.connect(endMasterGain);
+          src.start(startAt);
+          endStemSources[i] = src;
+          endStemGains[i] = g;
+        }
+        endStemLogicalVols[0] = endStemTargetVol;
+        endStemStarted = true;
+        for(var j = 1; j < 4; j++){
+          if(endStStep > j){
+            fadeInEndStem(j);
+          }
+        }
+      } else {
+        endUsingFallback = true;
+        endStemStarted = true;
+        for(var k = 0; k < 4; k++){
+          var a = endFallbackAudios[k];
+          if(a){
+            a.currentTime = 0;
+            a.volume = 0;
+            a.play().catch(function(){});
+          }
+        }
+        fadeInEndStem(0);
+        for(var m = 1; m < 4; m++){
+          if(endStStep > m){
+            fadeInEndStem(m);
+          }
+        }
+      }
+    });
+  }
+
+  function stopEndStems(){
+    endStemSessionId++;
+    endStemStarted = false;
+    endStemLogicalVols = [0, 0, 0, 0];
+    for(var i = 0; i < 4; i++){
+      if(endStemSources[i]){
+        try { endStemSources[i].stop(); } catch(e){}
+        try { endStemSources[i].disconnect(); } catch(e){}
+        endStemSources[i] = null;
+      }
+      if(endStemGains[i]){
+        try { endStemGains[i].disconnect(); } catch(e){}
+        endStemGains[i] = null;
+      }
+      if(endFallbackAudios[i]){
+        endFallbackAudios[i].pause();
+        endFallbackAudios[i].currentTime = 0;
+        endFallbackAudios[i].volume = 0;
+      }
+    }
+  }
 
   function resetEndPage(){
     endTimers.forEach(function(id){ clearTimeout(id); });
     endTimers = [];
     endSubmitted = false;
+    endSavedName = '';
+    endCanClickSt = false;
+    endStStep = 0;
+    endSecretFinished = false;
+
+    stopEndStems();
+
     endQuestionEl.style.display = 'none';
     endInputEl.style.display = 'none';
     endInputEl.value = '';
     endSubmitBtn.style.display = 'none';
+
+    endSecretQuestionEl.style.display = 'none';
+    endSecretInputEl.style.display = 'none';
+    endSecretInputEl.value = '';
+    endSecretSubmitBtn.style.display = 'none';
+    endSecretSkipBtn.style.display = 'none';
+
+    endStImgs.forEach(function(img){ if(img) img.style.display = 'none'; });
+
+    endVid1El.style.transition = 'none';
+    endVid1El.style.opacity = '0';
     endVid1El.pause();
     endVid1El.currentTime = 0;
     endVid1El.style.display = 'none';
+
+    endVid2El.pause();
+    endVid2El.currentTime = 0;
+    endVid2El.style.display = 'none';
   }
 
   function enterEndPage(){
     resetEndPage();
+    preloadEndStems();
     endTimers.push(setTimeout(function(){
       if(currentView === 'end' && !endSubmitted){
         endQuestionEl.style.display = 'block';
@@ -1954,6 +2230,8 @@
     var val = endInputEl.value.trim();
     if(!val) return;
     endSubmitted = true;
+    endSavedName = val;
+    ensureEndAudioCtx();
 
     fetch('https://docs.google.com/forms/d/e/1FAIpQLSfAEnCMQGCVuLItBNsT429n54d5AFTPGsxtm1I8VBBdXQKfvg/formResponse', {
       method: 'POST',
@@ -1964,10 +2242,88 @@
     endQuestionEl.style.display = 'none';
     endInputEl.style.display = 'none';
     endSubmitBtn.style.display = 'none';
+
+    endVid1El.style.transition = 'none';
+    endVid1El.style.opacity = '0';
     endVid1El.style.display = 'block';
     endVid1El.currentTime = 0;
     endVid1El.play().catch(function(){});
+    void endVid1El.offsetWidth;
+    endVid1El.style.transition = 'opacity 5s linear';
+    endVid1El.style.opacity = '1';
+
+    endTimers.push(setTimeout(function(){
+      if(currentView === 'end' && endSubmitted && !endSecretFinished){
+        endCanClickSt = true;
+      }
+    }, 5000));
   }
+
+  function finishEndSecretPhase(){
+    if(endSecretFinished) return;
+    endSecretFinished = true;
+
+    endSecretQuestionEl.style.display = 'none';
+    endSecretInputEl.style.display = 'none';
+    endSecretSubmitBtn.style.display = 'none';
+    endSecretSkipBtn.style.display = 'none';
+
+    endStImgs.forEach(function(img){ if(img) img.style.display = 'none'; });
+
+    endVid1El.pause();
+    endVid1El.style.display = 'none';
+
+    endVid2El.style.display = 'block';
+    endVid2El.currentTime = 0;
+    endVid2El.play().catch(function(){});
+  }
+
+  function submitEndSecret(){
+    if(endSecretFinished) return;
+    var secretVal = endSecretInputEl.value.trim();
+    if(!secretVal) return;
+
+    fetch('https://docs.google.com/forms/d/e/1FAIpQLSfAEnCMQGCVuLItBNsT429n54d5AFTPGsxtm1I8VBBdXQKfvg/formResponse', {
+      method: 'POST',
+      mode: 'no-cors',
+      body: new URLSearchParams({
+        'entry.1173229412': endSavedName,
+        'entry.1772223273': secretVal
+      })
+    }).catch(function(){});
+
+    finishEndSecretPhase();
+  }
+
+  pageEndEl.addEventListener('click', function(e){
+    if(currentView !== 'end' || !endSubmitted || !endCanClickSt || endSecretFinished) return;
+    if(e.target.closest && (e.target.closest('.back') || e.target.closest('button') || e.target.closest('input'))) return;
+    if(endStStep >= 4) return;
+
+    var stepIndex = endStStep;
+    endStStep++;
+
+    if(endStImgs[stepIndex]){
+      endStImgs[stepIndex].style.display = 'block';
+    }
+
+    if(stepIndex === 0){
+      startAndActivateFirstStem();
+    } else if(endStemStarted){
+      fadeInEndStem(stepIndex);
+    }
+
+    if(endStStep === 4){
+      endTimers.push(setTimeout(function(){
+        if(currentView === 'end' && !endSecretFinished){
+          endSecretQuestionEl.style.display = 'block';
+          endSecretInputEl.style.display = 'block';
+          endSecretSkipBtn.style.display = 'block';
+          endSecretInputEl.focus();
+        }
+      }, 2000));
+    }
+  });
 
   endInputEl.addEventListener('input', function(){
     if(endSubmitted) return;
@@ -1988,6 +2344,32 @@
   endSubmitBtn.addEventListener('click', function(e){
     e.stopPropagation();
     submitEndName();
+  });
+
+  endSecretInputEl.addEventListener('input', function(){
+    if(endSecretFinished) return;
+    if(endSecretInputEl.value.trim().length > 0){
+      endSecretSubmitBtn.style.display = 'block';
+    } else {
+      endSecretSubmitBtn.style.display = 'none';
+    }
+  });
+
+  endSecretInputEl.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      submitEndSecret();
+    }
+  });
+
+  endSecretSubmitBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    submitEndSecret();
+  });
+
+  endSecretSkipBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    finishEndSecretPhase();
   });
 
   function showEnd(){
@@ -2788,6 +3170,7 @@
     unlocked = true;
     soundOn = true; soundBtn.textContent = 'son : on';
     if(currentView === 'nightmare'){ nightmareVideo.muted = false; }
+    if(currentView === 'end'){ ensureEndAudioCtx(); syncEndMasterVolume(); }
     if(currentTrack) {
         currentTrack.play().catch(function(){});
     }
@@ -2804,6 +3187,7 @@
       corridorAudio.pause();
       nightmareVideo.muted = true;
       soundOn = false; soundBtn.textContent = 'son : off';
+      syncEndMasterVolume();
     } else {
       if(currentTrack) currentTrack.play();
       for(var i=0; i<killedRevealCount; i++){ if(kldSounds[i]) kldSounds[i].play(); }
@@ -2811,6 +3195,8 @@
       if(currentView === 'no' && document.getElementById('corridor-video').style.display !== 'none') corridorAudio.play();
       nightmareVideo.muted = false;
       soundOn = true; soundBtn.textContent = 'son : on';
+      ensureEndAudioCtx();
+      syncEndMasterVolume();
     }
   });
 
