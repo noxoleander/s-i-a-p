@@ -54,7 +54,7 @@
 
   #secret-view, #view-yes, #view-no, #page-perf, #page-please,
   #page-artlife, #page-artifact-2, #page-artifact-3, #page-being, #page-here, #page-clefs,
-  #page-thesurface, #page-ofstone, #page-bedroom, #page-nightmare, #page-resolution, #page-end {
+  #page-thesurface, #page-ofstone, #page-bedroom, #page-nightmare, #page-resolution, #page-end, #page-afterlife {
     position:fixed;
     inset:0;
     z-index:3;
@@ -174,8 +174,8 @@
   }
   .end-st-img{
     position:absolute;
-    width:25vmin;
-    height:25vmin;
+    width:50vmin;
+    height:50vmin;
     object-fit:contain;
     pointer-events:none;
     display:none;
@@ -185,6 +185,25 @@
   #end-st-2{ right:5%; top:50%; transform:translateY(-50%); }
   #end-st-3{ top:5%; left:50%; transform:translateX(-50%); }
   #end-st-4{ bottom:5%; left:50%; transform:translateX(-50%); }
+
+  #end-st-5{ left:5%; top:50%; transform:translateY(-50%); }
+  #end-st-6{ right:5%; top:50%; transform:translateY(-50%); }
+  #end-st-7{ top:5%; left:50%; transform:translateX(-50%); }
+  #end-st-8{ bottom:5%; left:50%; transform:translateX(-50%); }
+  #end-st-9{ top:5%; left:5%; }
+  #end-st-10{ top:5%; right:5%; }
+  #end-st-11{ bottom:5%; left:5%; }
+  #end-st-12{ bottom:5%; right:5%; }
+
+  #end-fade-overlay{
+    position:absolute;
+    inset:0;
+    background:#000;
+    opacity:0;
+    z-index:15;
+    pointer-events:none;
+    display:none;
+  }
 
   /* PAGE BEING - LOGIQUE CADRE ET LAMPE */
   #page-being {
@@ -568,6 +587,7 @@
   body.v-nightmare #page-nightmare{ opacity:1; pointer-events:auto; }
   body.v-resolution #page-resolution{ opacity:1; pointer-events:auto; }
   body.v-end #page-end{ opacity:1; pointer-events:auto; }
+  body.v-afterlife #page-afterlife{ opacity:1; pointer-events:auto; }
 
   #page-note{
     position:fixed;
@@ -710,7 +730,8 @@
   #page-ofstone .back,
   #page-bedroom .back,
   #page-resolution .back,
-  #page-end .back {
+  #page-end .back,
+  #page-afterlife .back {
     position:absolute;
     bottom:0; left:0;
     z-index:10;
@@ -958,6 +979,9 @@
 <audio id="son-st2-fallback" loop preload="auto"><source src="son-st2.mp3" type="audio/mpeg"></audio>
 <audio id="son-st3-fallback" loop preload="auto"><source src="son-st3.mp3" type="audio/mpeg"></audio>
 <audio id="son-st4-fallback" loop preload="auto"><source src="son-st4.mp3" type="audio/mpeg"></audio>
+<audio id="son-st5-fallback" loop preload="auto"><source src="son-st5.mp3" type="audio/mpeg"></audio>
+<audio id="son-st6-fallback" loop preload="auto"><source src="son-st6.mp3" type="audio/mpeg"></audio>
+<audio id="son-st7-fallback" loop preload="auto"><source src="son-st7.mp3" type="audio/mpeg"></audio>
 
 <div id="secret-view">
   <video autoplay muted loop playsinline><source src="video-suite.mp4" type="video/mp4"></video>
@@ -1127,6 +1151,15 @@
   <img id="end-st-3" class="end-st-img" src="st3.png" alt="">
   <img id="end-st-4" class="end-st-img" src="st4.png" alt="">
 
+  <img id="end-st-5" class="end-st-img" src="st5.png" alt="">
+  <img id="end-st-6" class="end-st-img" src="st6.png" alt="">
+  <img id="end-st-7" class="end-st-img" src="st7.png" alt="">
+  <img id="end-st-8" class="end-st-img" src="st7.png" alt="">
+  <img id="end-st-9" class="end-st-img" src="st7.png" alt="">
+  <img id="end-st-10" class="end-st-img" src="st7.png" alt="">
+  <img id="end-st-11" class="end-st-img" src="st7.png" alt="">
+  <img id="end-st-12" class="end-st-img" src="st7.png" alt="">
+
   <p id="end-question">Who are you?</p>
   <input type="text" id="end-input" autocomplete="off" spellcheck="false">
   <button type="button" id="end-submit">enter</button>
@@ -1136,7 +1169,12 @@
   <button type="button" id="end-secret-submit">enter</button>
   <button type="button" id="end-secret-skip">I don't want to</button>
 
+  <div id="end-fade-overlay"></div>
   <a class="back" href="#" id="back-link-end">← retour</a>
+</div>
+
+<div id="page-afterlife">
+  <a class="back" href="#" id="back-link-afterlife">← retour</a>
 </div>
 
 <div id="page-perf">
@@ -1408,11 +1446,12 @@
     'bedroom': document.getElementById('page-bedroom'),
     'nightmare': document.getElementById('page-nightmare'),
     'resolution': document.getElementById('page-resolution'),
-    'end': document.getElementById('page-end')
+    'end': document.getElementById('page-end'),
+    'afterlife': document.getElementById('page-afterlife')
   };
 
   function clearAllViewClasses(){
-    document.body.classList.remove('opened', 'v-secret', 'v-yes', 'v-no', 'v-perf', 'v-please', 'v-artifact-1', 'v-artifact-2', 'v-artifact-3', 'v-note', 'v-being', 'v-here', 'v-clefs', 'v-thesurface', 'v-ofstone', 'v-bedroom', 'v-nightmare', 'v-resolution', 'v-end');
+    document.body.classList.remove('opened', 'v-secret', 'v-yes', 'v-no', 'v-perf', 'v-please', 'v-artifact-1', 'v-artifact-2', 'v-artifact-3', 'v-note', 'v-being', 'v-here', 'v-clefs', 'v-thesurface', 'v-ofstone', 'v-bedroom', 'v-nightmare', 'v-resolution', 'v-end', 'v-afterlife');
     Object.keys(allViewEls).forEach(function(key){
       var el = allViewEls[key];
       el.style.opacity = '0'; el.style.pointerEvents = 'none';
@@ -1981,7 +2020,7 @@
     currentView = 'resolution';
   }
 
-  /* ---------------- PAGE END LOGIC ---------------- */
+  /* ---------------- PAGE END & AFTERLIFE LOGIC ---------------- */
   var pageEndEl = document.getElementById('page-end');
   var endQuestionEl = document.getElementById('end-question');
   var endInputEl = document.getElementById('end-input');
@@ -1992,45 +2031,70 @@
   var endSecretSkipBtn = document.getElementById('end-secret-skip');
   var endVid1El = document.getElementById('end-vid-1');
   var endVid2El = document.getElementById('end-vid-2');
+  var endFadeOverlayEl = document.getElementById('end-fade-overlay');
+  var endBackLinkEl = document.getElementById('back-link-end');
+
   var endStImgs = [
     document.getElementById('end-st-1'),
     document.getElementById('end-st-2'),
     document.getElementById('end-st-3'),
     document.getElementById('end-st-4')
   ];
+  var endPhase2Imgs = [
+    document.getElementById('end-st-5'),
+    document.getElementById('end-st-6'),
+    document.getElementById('end-st-7'),
+    document.getElementById('end-st-8'),
+    document.getElementById('end-st-9'),
+    document.getElementById('end-st-10'),
+    document.getElementById('end-st-11'),
+    document.getElementById('end-st-12')
+  ];
+
   var endTimers = [];
   var endSubmitted = false;
   var endSavedName = '';
   var endCanClickSt = false;
   var endStStep = 0;
   var endSecretFinished = false;
+  var endCanClickPhase2 = false;
+  var endPhase2Step = 0;
+  var endFadingOut = false;
 
   var endAudioCtx = null;
+  var endFadeGain = null;
   var endMasterGain = null;
-  var endStemBuffers = [null, null, null, null];
-  var endStemSources = [null, null, null, null];
-  var endStemGains = [null, null, null, null];
-  var endStemLogicalVols = [0, 0, 0, 0];
+  var endStemBuffers = [null, null, null, null, null, null, null];
+  var endStemSources = [null, null, null, null, null, null, null];
+  var endStemGains = [null, null, null, null, null, null, null];
+  var endStemLogicalVols = [0, 0, 0, 0, 0, 0, 0];
   var endStemStarted = false;
   var endStemLoadPromise = null;
   var endStemSessionId = 0;
-  var endStemFiles = ['son-st1.mp3', 'son-st2.mp3', 'son-st3.mp3', 'son-st4.mp3'];
+  var endStemFiles = ['son-st1.mp3', 'son-st2.mp3', 'son-st3.mp3', 'son-st4.mp3', 'son-st5.mp3', 'son-st6.mp3', 'son-st7.mp3'];
   var endStemTargetVol = 0.6;
   var endFallbackAudios = [
     document.getElementById('son-st1-fallback'),
     document.getElementById('son-st2-fallback'),
     document.getElementById('son-st3-fallback'),
-    document.getElementById('son-st4-fallback')
+    document.getElementById('son-st4-fallback'),
+    document.getElementById('son-st5-fallback'),
+    document.getElementById('son-st6-fallback'),
+    document.getElementById('son-st7-fallback')
   ];
   var endUsingFallback = false;
+  var endFallbackFadeMultiplier = 1;
 
   function ensureEndAudioCtx(){
     if(!endAudioCtx){
       var Ctx = window.AudioContext || window.webkitAudioContext;
       if(Ctx){
         endAudioCtx = new Ctx();
+        endFadeGain = endAudioCtx.createGain();
+        endFadeGain.gain.value = 1;
         endMasterGain = endAudioCtx.createGain();
         endMasterGain.gain.value = soundOn ? 1 : 0;
+        endFadeGain.connect(endMasterGain);
         endMasterGain.connect(endAudioCtx.destination);
       }
     }
@@ -2046,9 +2110,8 @@
       endUsingFallback = true;
       return Promise.resolve();
     }
-    if(endStemBuffers[0] && endStemBuffers[1] && endStemBuffers[2] && endStemBuffers[3]){
-      return Promise.resolve();
-    }
+    var allLoaded = endStemBuffers.every(function(b){ return !!b; });
+    if(allLoaded) return Promise.resolve();
     if(endStemLoadPromise) return endStemLoadPromise;
     endStemLoadPromise = Promise.all(endStemFiles.map(function(url, idx){
       if(endStemBuffers[idx]) return Promise.resolve();
@@ -2070,9 +2133,9 @@
       endMasterGain.gain.setValueAtTime(soundOn ? 1 : 0, endAudioCtx.currentTime);
     }
     if(endUsingFallback){
-      for(var i = 0; i < 4; i++){
+      for(var i = 0; i < 7; i++){
         if(endFallbackAudios[i]){
-          endFallbackAudios[i].volume = soundOn ? endStemLogicalVols[i] : 0;
+          endFallbackAudios[i].volume = soundOn ? (endStemLogicalVols[i] * endFallbackFadeMultiplier) : 0;
         }
       }
     }
@@ -2088,16 +2151,36 @@
     } else if(endUsingFallback && endFallbackAudios[idx]){
       var aud = endFallbackAudios[idx];
       var startTime = performance.now();
-      var startVol = aud.volume;
+      var startVol = endStemLogicalVols[idx] === endStemTargetVol ? 0 : aud.volume;
       function stepFade(){
         if(!endStemStarted) return;
         var p = Math.min(1, (performance.now() - startTime) / 2000);
         var cur = startVol + (endStemTargetVol - startVol) * p;
         endStemLogicalVols[idx] = cur;
-        aud.volume = soundOn ? cur : 0;
+        aud.volume = soundOn ? (cur * endFallbackFadeMultiplier) : 0;
         if(p < 1) requestAnimationFrame(stepFade);
       }
       requestAnimationFrame(stepFade);
+    }
+  }
+
+  function fadeOutAllEndStems10s(){
+    if(!endStemStarted) return;
+    if(!endUsingFallback && endAudioCtx && endFadeGain){
+      var now = endAudioCtx.currentTime;
+      endFadeGain.gain.cancelScheduledValues(now);
+      endFadeGain.gain.setValueAtTime(endFadeGain.gain.value, now);
+      endFadeGain.gain.linearRampToValueAtTime(0, now + 10);
+    } else if(endUsingFallback){
+      var startTime = performance.now();
+      function stepFadeOut(){
+        if(!endFadingOut || !endStemStarted) return;
+        var p = Math.min(1, (performance.now() - startTime) / 10000);
+        endFallbackFadeMultiplier = 1 - p;
+        syncEndMasterVolume();
+        if(p < 1) requestAnimationFrame(stepFadeOut);
+      }
+      requestAnimationFrame(stepFadeOut);
     }
   }
 
@@ -2106,10 +2189,13 @@
     var ctx = ensureEndAudioCtx();
     preloadEndStems().then(function(){
       if(session !== endStemSessionId || currentView !== 'end') return;
-      if(!endUsingFallback && ctx && endStemBuffers[0] && endStemBuffers[1] && endStemBuffers[2] && endStemBuffers[3]){
+      var allBuffersReady = endStemBuffers.every(function(b){ return !!b; });
+      if(!endUsingFallback && ctx && allBuffersReady){
         if(ctx.state === 'suspended'){ ctx.resume().catch(function(){}); }
         var startAt = ctx.currentTime + 0.05;
-        for(var i = 0; i < 4; i++){
+        endFadeGain.gain.cancelScheduledValues(ctx.currentTime);
+        endFadeGain.gain.setValueAtTime(1, ctx.currentTime);
+        for(var i = 0; i < 7; i++){
           var src = ctx.createBufferSource();
           src.buffer = endStemBuffers[i];
           src.loop = true;
@@ -2119,7 +2205,7 @@
             g.gain.linearRampToValueAtTime(endStemTargetVol, startAt + 2);
           }
           src.connect(g);
-          g.connect(endMasterGain);
+          g.connect(endFadeGain);
           src.start(startAt);
           endStemSources[i] = src;
           endStemGains[i] = g;
@@ -2127,14 +2213,16 @@
         endStemLogicalVols[0] = endStemTargetVol;
         endStemStarted = true;
         for(var j = 1; j < 4; j++){
-          if(endStStep > j){
-            fadeInEndStem(j);
-          }
+          if(endStStep > j) fadeInEndStem(j);
         }
+        if(endPhase2Step > 0) fadeInEndStem(4);
+        if(endPhase2Step > 1) fadeInEndStem(5);
+        if(endPhase2Step > 2) fadeInEndStem(6);
       } else {
         endUsingFallback = true;
+        endFallbackFadeMultiplier = 1;
         endStemStarted = true;
-        for(var k = 0; k < 4; k++){
+        for(var k = 0; k < 7; k++){
           var a = endFallbackAudios[k];
           if(a){
             a.currentTime = 0;
@@ -2144,10 +2232,11 @@
         }
         fadeInEndStem(0);
         for(var m = 1; m < 4; m++){
-          if(endStStep > m){
-            fadeInEndStem(m);
-          }
+          if(endStStep > m) fadeInEndStem(m);
         }
+        if(endPhase2Step > 0) fadeInEndStem(4);
+        if(endPhase2Step > 1) fadeInEndStem(5);
+        if(endPhase2Step > 2) fadeInEndStem(6);
       }
     });
   }
@@ -2155,8 +2244,14 @@
   function stopEndStems(){
     endStemSessionId++;
     endStemStarted = false;
-    endStemLogicalVols = [0, 0, 0, 0];
-    for(var i = 0; i < 4; i++){
+    endStemLogicalVols = [0, 0, 0, 0, 0, 0, 0];
+    endFallbackFadeMultiplier = 1;
+    if(endAudioCtx && endFadeGain){
+      var now = endAudioCtx.currentTime;
+      endFadeGain.gain.cancelScheduledValues(now);
+      endFadeGain.gain.setValueAtTime(1, now);
+    }
+    for(var i = 0; i < 7; i++){
       if(endStemSources[i]){
         try { endStemSources[i].stop(); } catch(e){}
         try { endStemSources[i].disconnect(); } catch(e){}
@@ -2182,8 +2277,16 @@
     endCanClickSt = false;
     endStStep = 0;
     endSecretFinished = false;
+    endCanClickPhase2 = false;
+    endPhase2Step = 0;
+    endFadingOut = false;
 
     stopEndStems();
+
+    endBackLinkEl.style.pointerEvents = '';
+    endFadeOverlayEl.style.transition = 'none';
+    endFadeOverlayEl.style.opacity = '0';
+    endFadeOverlayEl.style.display = 'none';
 
     endQuestionEl.style.display = 'none';
     endInputEl.style.display = 'none';
@@ -2197,6 +2300,7 @@
     endSecretSkipBtn.style.display = 'none';
 
     endStImgs.forEach(function(img){ if(img) img.style.display = 'none'; });
+    endPhase2Imgs.forEach(function(img){ if(img) img.style.display = 'none'; });
 
     endVid1El.style.transition = 'none';
     endVid1El.style.opacity = '0';
@@ -2276,6 +2380,12 @@
     endVid2El.style.display = 'block';
     endVid2El.currentTime = 0;
     endVid2El.play().catch(function(){});
+
+    endTimers.push(setTimeout(function(){
+      if(currentView === 'end' && endSecretFinished && !endFadingOut){
+        endCanClickPhase2 = true;
+      }
+    }, 2000));
   }
 
   function submitEndSecret(){
@@ -2295,33 +2405,75 @@
     finishEndSecretPhase();
   }
 
+  function startEndFadeOutToAfterlife(){
+    if(endFadingOut) return;
+    endFadingOut = true;
+    endCanClickPhase2 = false;
+    endBackLinkEl.style.pointerEvents = 'none';
+
+    fadeOutAllEndStems10s();
+
+    endFadeOverlayEl.style.transition = 'none';
+    endFadeOverlayEl.style.opacity = '0';
+    endFadeOverlayEl.style.display = 'block';
+    void endFadeOverlayEl.offsetWidth;
+    endFadeOverlayEl.style.transition = 'opacity 10s linear';
+    endFadeOverlayEl.style.opacity = '1';
+
+    endTimers.push(setTimeout(function(){
+      if(currentView === 'end'){
+        navStack.push('end');
+        showAfterlife();
+      }
+    }, 10000));
+  }
+
   pageEndEl.addEventListener('click', function(e){
-    if(currentView !== 'end' || !endSubmitted || !endCanClickSt || endSecretFinished) return;
+    if(currentView !== 'end' || !endSubmitted || endFadingOut) return;
     if(e.target.closest && (e.target.closest('.back') || e.target.closest('button') || e.target.closest('input'))) return;
-    if(endStStep >= 4) return;
 
-    var stepIndex = endStStep;
-    endStStep++;
+    if(!endSecretFinished){
+      if(!endCanClickSt || endStStep >= 4) return;
+      var stepIndex = endStStep;
+      endStStep++;
 
-    if(endStImgs[stepIndex]){
-      endStImgs[stepIndex].style.display = 'block';
+      if(endStImgs[stepIndex]){
+        endStImgs[stepIndex].style.display = 'block';
+      }
+
+      if(stepIndex === 0){
+        startAndActivateFirstStem();
+      } else if(endStemStarted){
+        fadeInEndStem(stepIndex);
+      }
+
+      if(endStStep === 4){
+        endTimers.push(setTimeout(function(){
+          if(currentView === 'end' && !endSecretFinished){
+            endSecretQuestionEl.style.display = 'block';
+            endSecretInputEl.style.display = 'block';
+            endSecretSkipBtn.style.display = 'block';
+            endSecretInputEl.focus();
+          }
+        }, 2000));
+      }
+      return;
     }
 
-    if(stepIndex === 0){
-      startAndActivateFirstStem();
-    } else if(endStemStarted){
-      fadeInEndStem(stepIndex);
+    if(!endCanClickPhase2 || endPhase2Step >= 8) return;
+    var p2Index = endPhase2Step;
+    endPhase2Step++;
+
+    if(endPhase2Imgs[p2Index]){
+      endPhase2Imgs[p2Index].style.display = 'block';
     }
 
-    if(endStStep === 4){
-      endTimers.push(setTimeout(function(){
-        if(currentView === 'end' && !endSecretFinished){
-          endSecretQuestionEl.style.display = 'block';
-          endSecretInputEl.style.display = 'block';
-          endSecretSkipBtn.style.display = 'block';
-          endSecretInputEl.focus();
-        }
-      }, 2000));
+    if(p2Index === 0 && endStemStarted){ fadeInEndStem(4); }
+    else if(p2Index === 1 && endStemStarted){ fadeInEndStem(5); }
+    else if(p2Index === 2 && endStemStarted){ fadeInEndStem(6); }
+
+    if(endPhase2Step === 8){
+      startEndFadeOutToAfterlife();
     }
   });
 
@@ -2378,6 +2530,30 @@
     revealView('end');
     currentView = 'end';
     enterEndPage();
+  }
+
+  function showEndAfterName(){
+    clearAllViewClasses();
+    silenceAmbient();
+    revealView('end');
+    currentView = 'end';
+    resetEndPage();
+    preloadEndStems();
+    ensureEndAudioCtx();
+    endSubmitted = true;
+    endCanClickSt = true;
+    endVid1El.style.transition = 'none';
+    endVid1El.style.opacity = '1';
+    endVid1El.style.display = 'block';
+    endVid1El.currentTime = 0;
+    endVid1El.play().catch(function(){});
+  }
+
+  function showAfterlife(){
+    clearAllViewClasses();
+    silenceAmbient();
+    revealView('afterlife');
+    currentView = 'afterlife';
   }
 
   bedroomLightBtn.addEventListener('click', function(e){
@@ -2561,6 +2737,7 @@
       case 'nightmare': showNightmare(); break;
       case 'resolution': showResolution(); break;
       case 'end': showEnd(); break;
+      case 'afterlife': showAfterlife(); break;
       default: goHome();
     }
   }
@@ -2577,6 +2754,7 @@
   document.getElementById('back-link-bedroom').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
   document.getElementById('back-link-resolution').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
   document.getElementById('back-link-end').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
+  document.getElementById('back-link-afterlife').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
 
   document.getElementById('msg-being').addEventListener('click', function(){ navStack.push(currentView); showBeing(); });
   document.getElementById('msg-here').addEventListener('click', function(){ navStack.push(currentView); showHere(); });
@@ -3218,6 +3396,7 @@
     if(e.key === 't'){ solvedBed = true; goHome(); navStack.push('home'); navStack.push('bedroom'); showNightmare(); }
     if(e.key === 'r'){ solvedBed = true; goHome(); navStack.push('home'); navStack.push('bedroom'); showResolution(); }
     if(e.key === 'e'){ solvedBed = true; goHome(); navStack.push('home'); navStack.push('bedroom'); navStack.push('resolution'); showEnd(); }
+    if(e.key === 'y'){ solvedBed = true; goHome(); navStack.push('home'); navStack.push('bedroom'); navStack.push('resolution'); showEndAfterName(); }
     if(e.key === 'h' && currentView === 'bedroom' && bedroomLightOn){ bedroomHitboxesEl.classList.toggle('debug'); }
     if(e.key === 'h' && currentView === 'resolution' && resolutionLightOn){ resolutionHitboxesEl.classList.toggle('debug'); }
   });
