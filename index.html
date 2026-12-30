@@ -72,6 +72,2847 @@
     transition:none;
   }
 
+  /* PAGE END */
+  #end-question{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%, -50%);
+    margin:0;
+    font-family:Arial, sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    color:var(--letter-color);
+    text-align:center;
+    display:none;
+    z-index:2;
+  }
+  #end-input{
+    position:absolute;
+    left:50%;
+    top:calc(50% + 1.2rem);
+    transform:translateX(-50%);
+    width:200px;
+    padding:0.35rem 0.6rem;
+    line-height:1.2;
+    background:#000;
+    border:2px solid var(--letter-color);
+    border-radius:0;
+    -webkit-appearance:none;
+    font-family:Arial, sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    color:var(--letter-color);
+    text-align:center;
+    outline:none;
+    display:none;
+    z-index:2;
+  }
+  #end-submit{
+    position:absolute;
+    left:50%;
+    top:calc(50% + 3.9rem);
+    transform:translateX(-50%);
+    background:transparent;
+    border:none;
+    padding:0;
+    font-family:Arial, sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    color:var(--letter-color);
+    cursor:pointer;
+    opacity:.85;
+    transition:opacity .2s;
+    display:none;
+    z-index:2;
+  }
+  #end-submit:hover{ opacity:1; }
+  #end-vid-1{
+    position:static;
+    max-width:50vw;
+    max-height:50vh;
+    width:auto;
+    height:auto;
+    object-fit:contain;
+    display:none;
+    z-index:1;
+  }
+
+  /* PAGE BEING - LOGIQUE CADRE ET LAMPE */
+  #page-being {
+    background: #000;
+  }
+  #being-img-frame {
+    position: relative;
+    width: min(100vw, calc(100vh * 2304 / 1728));
+    height: min(100vh, calc(100vw * 1728 / 2304));
+    background: url('img-being.jpg') center center / cover no-repeat;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #flashlight-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle 75px at var(--flashlight-x, 50%) var(--flashlight-y, 50%), transparent 0%, #000 100%);
+    z-index: 2;
+  }
+
+  /* Clés cachées dans Being */
+  .being-key {
+    position: absolute;
+    color: var(--letter-color);
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 1;
+    user-select: none;
+    opacity: 0.9;
+  }
+  
+  #key-1 { top: 22%; left: 35%; }
+  #key-2 { top: 68%; left: 20%; }
+  #key-3 { top: 35%; right: 25%; }
+  #key-4 { bottom: 18%; right: 40%; }
+
+  /* PAGE CLEFS */
+  #page-clefs {
+    background: #000;
+    cursor: pointer;
+  }
+  #clefs-intro-container {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+  }
+  #clefs-msg {
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--letter-color);
+    cursor: pointer;
+    display: none;
+  }
+  #clefs-bg-video {
+    position: absolute;
+    top: 50%; left: 50%;
+    min-width: 100%; min-height: 100%;
+    width: auto; height: auto;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: 0;
+    display: none;
+  }
+  #clefs-text-container {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    padding: 2rem 8vw;
+    text-align: center;
+  }
+  .clefs-line {
+    margin: 0.3em 0;
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--letter-color);
+    line-height: 1.2;
+  }
+
+  /* LIENS VERS LES NOUVELLES PAGES */
+  .clefs-extra-link {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--letter-color);
+    cursor: pointer;
+    z-index: 10;
+    display: none; /* Apparaît à la fin du texte */
+    text-decoration: none;
+  }
+  #link-thesurface { left: 4%; }
+  #link-ofstone { right: 4%; }
+
+  /* PAGES TEXTES (THE SURFACE / OF STONE) */
+  .page-txt-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 1;
+  }
+
+  /* BOUTONS LANGUE */
+  .lang-switch-container {
+    position: absolute;
+    top: 1.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    gap: 0.6rem;
+  }
+  .lang-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.4);
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: .65rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: .4rem .7rem;
+    cursor: pointer;
+    opacity: .5;
+    transition: opacity .2s, color .2s, border-color .2s;
+  }
+  .lang-btn:hover { opacity: 1; }
+  .lang-btn.active {
+    opacity: 1;
+    color: var(--letter-color);
+    border-color: var(--letter-color);
+  }
+
+  /* PAGE ARTIFACT 2 */
+  #page-artifact-2 {
+    background: #000 url('img-artfact-2.JPG') center center / cover no-repeat;
+    cursor: pointer;
+  }
+
+  #light-display-img {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 75vw;
+    max-height: 75vh;
+    z-index: 5;
+    display: none;
+    pointer-events: none;
+  }
+
+  .light-msg {
+    position: absolute;
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--letter-color);
+    display: none;
+    z-index: 6;
+    pointer-events: none;
+    text-align: center;
+  }
+  #light-msg-1 { top: 5%; width: 100%; }
+  #light-msg-2 { bottom: 5%; width: 100%; }
+  #light-msg-3 { top: 50%; left: 5%; transform: translateY(-50%); text-align: left; }
+  #light-msg-4 { top: 50%; right: 5%; transform: translateY(-50%); text-align: right; }
+  #light-msg-5 { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+  #secret-view video,
+  #view-yes video,
+  #view-no video,
+  #page-perf video,
+  #page-please video,
+  #page-artifact-3 video,
+  #page-here video,
+  #page-bedroom video,
+  #page-nightmare video,
+  #page-resolution video{
+    position:absolute;
+    top:50%; left:50%;
+    min-width:100%; min-height:100%;
+    width:auto; height:auto;
+    transform:translate(-50%,-50%);
+    object-fit:cover;
+    z-index:0;
+  }
+
+  /* PAGES BEDROOM & RESOLUTION - BLOC VIDEO + HITBOXES SOLIDAIRES */
+  #bedroom-day-stage,
+  #resolution-day-stage{
+    position:absolute;
+    top:50%; left:50%;
+    transform:translate(-50%, -50%);
+    z-index:0;
+    display:none;
+  }
+  #page-bedroom #bedroom-day-video,
+  #page-resolution #resolution-day-video{
+    position:absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    min-width:0; min-height:0;
+    transform:none;
+    object-fit:fill;
+    z-index:0;
+    pointer-events:none;
+  }
+  #bedroom-hitboxes,
+  #resolution-hitboxes{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:1;
+    pointer-events:none;
+  }
+  .bedroom-hitbox,
+  .resolution-hitbox{
+    fill:rgba(0,0,0,0);
+    stroke:none;
+    pointer-events:all;
+    cursor:pointer;
+  }
+  #bedroom-hitboxes.debug .bedroom-hitbox,
+  #resolution-hitboxes.debug .resolution-hitbox{
+    fill:rgba(255,0,0,0.32);
+    stroke:#ff0000;
+    stroke-width:2;
+  }
+  #bedroom-caption,
+  #resolution-caption{
+    position:absolute;
+    left:50%;
+    bottom:4.5%;
+    transform:translateX(-50%);
+    z-index:10;
+    margin:0;
+    padding:0 12vw;
+    width:100%;
+    text-align:center;
+    font-family:Arial, sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    line-height:1.3;
+    color:var(--letter-color);
+    pointer-events:none;
+    display:none;
+  }
+  #bedroom-sleep-msg{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%, -50%);
+    z-index:11;
+    margin:0;
+    padding:0 12vw;
+    width:100%;
+    text-align:center;
+    font-family:Arial, sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    line-height:1.3;
+    color:var(--letter-color);
+    pointer-events:none;
+    display:none;
+  }
+  #bedroom-fade-overlay{
+    position:absolute;
+    inset:0;
+    background:#000;
+    opacity:0;
+    z-index:15;
+    pointer-events:none;
+    display:none;
+  }
+
+  #bedroom-light-toggle,
+  #resolution-light-toggle{
+    position:absolute;
+    top:5%;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:10;
+    background:transparent;
+    border:none;
+    padding:0;
+    font-family:Arial, sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    color:var(--letter-color);
+    cursor:pointer;
+    opacity:.85;
+    transition:opacity .2s;
+    text-align:center;
+  }
+  #bedroom-light-toggle:hover,
+  #resolution-light-toggle:hover{ opacity:1; }
+
+  #nightmare-wakeup-btn{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%, -50%);
+    z-index:5;
+    background:transparent;
+    border:none;
+    padding:0;
+    font-family:Arial, sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    color:var(--letter-color);
+    cursor:pointer;
+    display:none;
+  }
+
+  /* VIDEOS CORRIDOR */
+  #corridor-video, #corridor-video-2 {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 75vw !important;
+    height: 75vh !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    transform: translate(-50%, -50%) !important;
+    object-fit: cover !important;
+    z-index: 5 !important;
+    display: none;
+  }
+
+  /* MESSAGES CORRIDOR */
+  .corridor-msg {
+    position: absolute;
+    z-index: 10;
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--letter-color);
+    cursor: pointer;
+    display: none;
+    text-decoration: none;
+  }
+  #msg-being { left: 5%; top: 50%; transform: translateY(-50%); }
+  #msg-here { right: 5%; top: 50%; transform: translateY(-50%); }
+
+  body.opened #stage,
+  body.opened #portal{
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .8s;
+  }
+  body.v-secret #secret-view{ opacity:1; pointer-events:auto; }
+  body.v-yes #view-yes{ opacity:1; pointer-events:auto; }
+  body.v-no #view-no{ opacity:1; pointer-events:auto; }
+  body.v-perf #page-perf{ opacity:1; pointer-events:auto; }
+  body.v-please #page-please{ opacity:1; pointer-events:auto; }
+  body.v-artifact-1 #page-artlife{ opacity:1; pointer-events:auto; }
+  body.v-artifact-2 #page-artifact-2{ opacity:1; pointer-events:auto; }
+  body.v-artifact-3 #page-artifact-3{ opacity:1; pointer-events:auto; }
+  body.v-note #page-note{ opacity:1; pointer-events:auto; }
+  body.v-being #page-being{ opacity:1; pointer-events:auto; }
+  body.v-here #page-here{ opacity:1; pointer-events:auto; }
+  body.v-clefs #page-clefs{ opacity:1; pointer-events:auto; }
+  body.v-thesurface #page-thesurface{ opacity:1; pointer-events:auto; }
+  body.v-ofstone #page-ofstone{ opacity:1; pointer-events:auto; }
+  body.v-bedroom #page-bedroom{ opacity:1; pointer-events:auto; }
+  body.v-nightmare #page-nightmare{ opacity:1; pointer-events:auto; }
+  body.v-resolution #page-resolution{ opacity:1; pointer-events:auto; }
+  body.v-end #page-end{ opacity:1; pointer-events:auto; }
+
+  #page-note{
+    position:fixed;
+    inset:0;
+    z-index:3;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 1.1s;
+    background:#000 url('img-note.JPG') center center / cover no-repeat;
+  }
+  .note-zone{
+    position:absolute;
+    cursor:pointer;
+  }
+  #note-zone-4{ left:7%;  top:2%;  width:26%; height:39%; }
+  #note-zone-1{ left:68%; top:20%; width:10%; height:23%; }
+  #note-zone-2{ left:30%; top:55%; width:30%; height:45%; }
+  #note-zone-3{ left:78%; top:78%; width:14%; height:22%; }
+
+  #img-autism{
+    position:absolute;
+    top:50%; left:50%;
+    transform:translate(-50%, -50%);
+    max-width:50vw;
+    max-height:50vh;
+    z-index:2;
+    display:none;
+  }
+
+  #page-perf .perf-hold-video{
+    z-index:2;
+    opacity:0;
+    transition:none;
+  }
+  #page-perf .perf-hold-video.active{
+    opacity:1;
+  }
+
+  #perf-intro{
+    position:absolute;
+    inset:0;
+    z-index:5;
+    background:#000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    opacity:1;
+  }
+  #perf-intro-text{
+    margin:0;
+    padding:0 2rem;
+    text-align:center;
+    font-family:Arial, sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    color:var(--letter-color);
+    opacity:0;
+  }
+  #perf-intro-text.show{
+    opacity:1;
+  }
+
+  #yes-img{
+    position:relative;
+    z-index:1;
+    max-width:60vw;
+    max-height:60vh;
+    cursor:pointer;
+    user-select:none;
+    opacity:1;
+    transition:opacity .8s;
+  }
+
+  .back-phrase{
+    position:absolute;
+    left:50%;
+    top:78%;
+    transform:translate(-50%, -50%);
+    z-index:1;
+    background:transparent;
+    border:none;
+    padding:0;
+    font-family:Arial, sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    color:var(--letter-color);
+    cursor:pointer;
+    opacity:.85;
+    transition:opacity .2s;
+    display:none;
+    text-align:center;
+  }
+  .back-phrase:hover{ opacity:1; }
+  #perf-please-msg{
+    z-index:6;
+  }
+
+  .options{
+    position:absolute;
+    left:50%;
+    top:78%;
+    transform:translate(-50%, -50%);
+    z-index:1;
+    display:flex;
+    gap:3.5rem;
+    opacity:0;
+    pointer-events:none;
+  }
+  .options.show{
+    opacity:1;
+    pointer-events:auto;
+  }
+  .opt{
+    background:transparent;
+    border:none;
+    padding:0;
+    font-family:Arial, sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    color:var(--letter-color);
+    cursor:pointer;
+    opacity:.85;
+    transition:opacity .2s;
+  }
+  .opt:hover{ opacity:1; }
+
+  #secret-view .back,
+  #view-yes .back,
+  #view-no .back,
+  #page-perf .back,
+  #page-please .back,
+  #page-artifact-2 .back,
+  #page-artifact-3 .back,
+  #page-note .back,
+  #page-being .back,
+  #page-here .back,
+  #page-clefs .back,
+  #page-thesurface .back,
+  #page-ofstone .back,
+  #page-bedroom .back,
+  #page-resolution .back,
+  #page-end .back {
+    position:absolute;
+    bottom:0; left:0;
+    z-index:10;
+  }
+
+  #page-artlife .artlife-video{
+    position:static;
+    max-width:75vw;
+    max-height:75vh;
+    width:auto;
+    height:auto;
+    object-fit:contain;
+  }
+
+  #please-artifacts{
+    position:absolute;
+    inset:0;
+    z-index:3;
+    display:none;
+    pointer-events:none;
+  }
+  #please-artifacts.show{
+    display:block;
+  }
+  .artifact-item{
+    position:absolute;
+    height:80px;
+    width:auto;
+    cursor:pointer;
+    pointer-events:auto;
+  }
+  #page-please .artifact-item video{
+    position:static;
+    display:block;
+    min-width:0;
+    min-height:0;
+    width:auto;
+    height:80px;
+    transform:none;
+    object-fit:initial;
+  }
+  #artifact-4{ top:22%;  left:50%; transform:translate(-50%, 0); }
+  #artifact-3{ bottom:22%; left:50%; transform:translate(-50%, 0); }
+  #artifact-1{ left:18%;  top:50%; transform:translate(0, -50%); }
+  #artifact-2{ right:18%; top:50%; transform:translate(0, -50%); }
+
+  #please-bed-msg{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%, -50%);
+    z-index:4;
+    background:transparent;
+    border:none;
+    padding:0;
+    margin:0;
+    font-family:Arial, sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    color:var(--letter-color);
+    cursor:pointer;
+    opacity:.85;
+    transition:opacity .2s;
+    display:none;
+    text-align:center;
+  }
+  #please-bed-msg:hover{ opacity:1; }
+
+  #please-messages{
+    position:absolute;
+    inset:0;
+    z-index:2;
+    pointer-events:none;
+  }
+  .please-msg{
+    position:absolute;
+    transform:translate(-50%, -50%);
+    margin:0;
+    font-family:Arial, sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    color:var(--letter-color);
+    text-align:center;
+    max-width:55vw;
+  }
+
+  a.back{
+    margin:1.4rem;
+    font-family:Arial, sans-serif;
+    font-size:.7rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--letter-color);
+    text-decoration:none;
+    opacity:.6;
+    transition:opacity .2s;
+  }
+  a.back:hover{ opacity:1; }
+
+  #sound-toggle{
+    position:fixed;
+    bottom:1.2rem;
+    right:1.2rem;
+    z-index:20;
+    background:transparent;
+    border:1px solid rgba(255,255,255,.4);
+    color:#fff;
+    font-family:Arial, sans-serif;
+    font-size:.65rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:.4rem .7rem;
+    cursor:pointer;
+    opacity:.5;
+    transition:opacity .2s;
+  }
+  #sound-toggle:hover{ opacity:1; }
+
+  .letter{
+    position:absolute;
+    top:0; left:0;
+    font-family:Arial, sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    color:var(--letter-color);
+    user-select:none;
+    pointer-events:auto;
+    cursor:grab;
+    will-change:transform;
+    line-height:1;
+  }
+  .letter.dragging{
+    cursor:grabbing;
+    z-index:5;
+  }
+
+  #stage-killed{
+    position:absolute;
+    inset:0;
+    z-index:1;
+    overflow:hidden;
+  }
+
+  #killed-sentence{
+    position:relative;
+    z-index:2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:0.4em;
+    text-align:center;
+    pointer-events:none;
+    padding:0 8vw;
+  }
+  .killed-line{
+    margin:0;
+    font-family:Arial, sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    color:var(--letter-color);
+  }
+  .killed-group{
+    opacity:0;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .letter{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="bg">
+  <video autoplay muted loop playsinline>
+    <source src="ta-video.mp4" type="video/mp4">
+  </video>
+</div>
+<div id="portal"></div>
+<div id="stage"></div>
+
+<button id="sound-toggle" type="button">son : off</button>
+
+<audio id="bgm-home" loop preload="auto"><source src="ta-boucle.mp3" type="audio/mpeg"></audio>
+<audio id="bgm-secret" loop preload="auto"><source src="boucle-page2.mp3" type="audio/mpeg"></audio>
+<audio id="bgm-yes" loop preload="auto"><source src="boucle-yes.mp3" type="audio/mpeg"></audio>
+<audio id="bgm-perf" loop preload="auto"><source src="boucle-perf.mp3" type="audio/mpeg"></audio>
+
+<audio id="sfx-1" preload="auto"><source src="sfx-pose-1.mp3" type="audio/mpeg"></audio>
+<audio id="sfx-2" preload="auto"><source src="sfx-pose-2.mp3" type="audio/mpeg"></audio>
+<audio id="sfx-3" preload="auto"><source src="sfx-pose-3.mp3" type="audio/mpeg"></audio>
+<audio id="sfx-4" preload="auto"><source src="sfx-pose-4.mp3" type="audio/mpeg"></audio>
+<audio id="sfx-5" preload="auto"><source src="sfx-pose-5.mp3" type="audio/mpeg"></audio>
+
+<audio id="yes-click-1" preload="auto"><source src="yes-click-1.mp3" type="audio/mpeg"></audio>
+<audio id="yes-click-2" preload="auto"><source src="yes-click-2.mp3" type="audio/mpeg"></audio>
+<audio id="yes-click-3" preload="auto"><source src="yes-click-3.mp3" type="audio/mpeg"></audio>
+<audio id="yes-click-4" preload="auto"><source src="yes-click-4.mp3" type="audio/mpeg"></audio>
+<audio id="yes-click-5" preload="auto"><source src="yes-click-5.mp3" type="audio/mpeg"></audio>
+
+<!-- SONS ARTIFACT-3 (KILLED) -->
+<audio id="kld-1" loop preload="auto"><source src="kld-1.mp3" type="audio/mpeg"></audio>
+<audio id="kld-2" loop preload="auto"><source src="kld-2.mp3" type="audio/mpeg"></audio>
+<audio id="kld-3" loop preload="auto"><source src="kld-3.mp3" type="audio/mpeg"></audio>
+<audio id="kld-4" loop preload="auto"><source src="kld-4.mp3" type="audio/mpeg"></audio>
+<audio id="kld-5" loop preload="auto"><source src="kld-5.mp3" type="audio/mpeg"></audio>
+<audio id="kld-6" loop preload="auto"><source src="kld-6.mp3" type="audio/mpeg"></audio>
+<audio id="kld-7" loop preload="auto"><source src="kld-7.mp3" type="audio/mpeg"></audio>
+<audio id="kld-8" loop preload="auto"><source src="kld-8.mp3" type="audio/mpeg"></audio>
+
+<!-- SONS ARTIFACT-2 -->
+<audio id="switch-sfx-1" preload="auto"><source src="switch-sfx-1.mp3" type="audio/mpeg"></audio>
+<audio id="switch-sfx-2" preload="auto"><source src="switch-sfx-2.mp3" type="audio/mpeg"></audio>
+<audio id="son-lose" loop preload="auto"><source src="son-lose.mp3" type="audio/mpeg"></audio>
+
+<!-- SON CORRIDOR -->
+<audio id="corridor-audio" preload="auto"><source src="corridor-son.mp3" type="audio/mpeg"></audio>
+
+<!-- SONS DES CLEFS -->
+<audio id="clef-1" preload="auto"><source src="clef-1.mp3" type="audio/mpeg"></audio>
+<audio id="clef-2" preload="auto"><source src="clef-2.mp3" type="audio/mpeg"></audio>
+<audio id="clef-3" preload="auto"><source src="clef-3.mp3" type="audio/mpeg"></audio>
+<audio id="clef-4" preload="auto"><source src="clef-4.mp3" type="audio/mpeg"></audio>
+
+<!-- SONS NOUVELLES PAGES -->
+<audio id="thesurface-son" loop preload="auto"><source src="thesurface-son.mp3" type="audio/mpeg"></audio>
+<audio id="ofstone-son" loop preload="auto"><source src="ofstone-son.mp3" type="audio/mpeg"></audio>
+
+<!-- SONS BEDROOM -->
+<audio id="son-night-bedroom" loop preload="auto"><source src="son.night.bedroom.mp3" type="audio/mpeg"></audio>
+<audio id="son-bedroom" loop preload="auto"><source src="son.bedroom.mp3" type="audio/mpeg"></audio>
+<audio id="switch-sfx-3" preload="auto"><source src="switch-sfx-3.mp3" type="audio/mpeg"></audio>
+<audio id="switch-sfx-4" preload="auto"><source src="switch-sfx-4.mp3" type="audio/mpeg"></audio>
+<audio id="sfx-bedroom" preload="auto"><source src="sfx-bedroom.mp3" type="audio/mpeg"></audio>
+<audio id="sfx-bedroom-2" preload="auto"><source src="sfx-bedroom.2.mp3" type="audio/mpeg"></audio>
+<audio id="sfx-bedroom-3" preload="auto"><source src="sfx-bedroom.3.mp3" type="audio/mpeg"></audio>
+<audio id="sfx-bedroom-4" preload="auto"><source src="sfx-bedroom.4.mp3" type="audio/mpeg"></audio>
+<audio id="sfx-bedroom-22" preload="auto"><source src="sfx-bedroom.22.mp3" type="audio/mpeg"></audio>
+
+<!-- SONS RESOLUTION -->
+<audio id="son-resolution" loop preload="auto"><source src="son.resolution.mp3" type="audio/mpeg"></audio>
+<audio id="sfx-horse" preload="auto"><source src="sfx.horse.mp3" type="audio/mpeg"></audio>
+
+<div id="secret-view">
+  <video autoplay muted loop playsinline><source src="video-suite.mp4" type="video/mp4"></video>
+  <div class="options" id="yesno-options">
+    <button type="button" class="opt" id="opt-yes">yes</button>
+    <button type="button" class="opt" id="opt-no">no</button>
+  </div>
+  <a class="back" href="#" id="back-link">← retour</a>
+</div>
+
+<div id="view-yes">
+  <video autoplay muted loop playsinline><source src="video-yes.mp4" type="video/mp4"></video>
+  <img id="yes-img" src="yes-img-1.png" alt="">
+  <button type="button" class="back-phrase" id="yes-undo">sorry, didn't mean to do that.</button>
+  <a class="back" href="#" id="back-link-yes">← retour</a>
+</div>
+
+<div id="view-no">
+  <video autoplay muted loop playsinline><source src="video-no.mp4" type="video/mp4"></video>
+  
+  <!-- VIDEOS CORRIDOR -->
+  <video id="corridor-video" playsinline preload="auto"><source src="corridor-1.mp4" type="video/mp4"></video>
+  <video id="corridor-video-2" muted loop playsinline preload="auto"><source src="corridor-2.mp4" type="video/mp4"></video>
+  
+  <!-- TEXTES CLICABLES -->
+  <div id="msg-being" class="corridor-msg">I don't like being here</div>
+  <div id="msg-here" class="corridor-msg">there's something here</div>
+  
+  <a class="back" href="#" id="back-link-no">← retour</a>
+</div>
+
+<div id="page-being">
+  <div id="being-img-frame">
+    <!-- LES CLEFS CACHÉES -->
+    <div class="being-key" id="key-1" data-key="1">✥</div>
+    <div class="being-key" id="key-2" data-key="2">✧</div>
+    <div class="being-key" id="key-3" data-key="3">◈</div>
+    <div class="being-key" id="key-4" data-key="4">☙</div>
+    
+    <div id="flashlight-overlay"></div>
+  </div>
+  <a class="back" href="#" id="back-link-being">← retour</a>
+</div>
+
+<div id="page-clefs">
+  <video id="clefs-bg-video" loop playsinline><source src="cheval-bois-vid.mp4" type="video/mp4"></video>
+  <div id="clefs-intro-container">
+    <p id="clefs-msg">need to understand?</p>
+  </div>
+  
+  <div class="lang-switch-container" id="clefs-lang-switcher" style="display:none;">
+    <button type="button" class="lang-btn active btn-eng-cls">ENG</button>
+    <button type="button" class="lang-btn btn-fr-cls">FR</button>
+  </div>
+
+  <div id="clefs-text-container"></div>
+  
+  <div id="link-thesurface" class="clefs-extra-link">THE SURFACE</div>
+  <div id="link-ofstone" class="clefs-extra-link">OF STONE</div>
+
+  <a class="back" href="#" id="back-link-clefs">← retour</a>
+</div>
+
+<div id="page-thesurface">
+  <div class="lang-switch-container">
+    <button type="button" class="lang-btn active btn-eng-cls">ENG</button>
+    <button type="button" class="lang-btn btn-fr-cls">FR</button>
+  </div>
+  <img id="thesurface-img" class="page-txt-img" src="thesurface-txt.jpg" alt="">
+  <a class="back" href="#" id="back-link-thesurface">← retour</a>
+</div>
+
+<div id="page-ofstone">
+  <div class="lang-switch-container">
+    <button type="button" class="lang-btn active btn-eng-cls">ENG</button>
+    <button type="button" class="lang-btn btn-fr-cls">FR</button>
+  </div>
+  <img id="ofstone-img" class="page-txt-img" src="ofstone-txt.jpg" alt="">
+  <a class="back" href="#" id="back-link-ofstone">← retour</a>
+</div>
+
+<div id="page-here">
+  <a class="back" href="#" id="back-link-here">← retour</a>
+</div>
+
+<div id="page-bedroom">
+  <video id="bedroom-night-video" muted loop playsinline preload="auto"><source src="night.bedroom.mp4" type="video/mp4"></video>
+  <div id="bedroom-day-stage">
+    <video id="bedroom-day-video" muted loop playsinline preload="auto"><source src="bedroom.mp4" type="video/mp4"></video>
+    <svg id="bedroom-hitboxes" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+      <rect class="bedroom-hitbox" data-zone="1" x="755" y="0" width="483" height="290"></rect>
+      <polygon class="bedroom-hitbox" data-zone="2" points="914,297 935,294 956,304 977,326 989,348 989,372 972,392 962,405 967,520 976,650 982,705 992,712 1008,690 1028,648 1046,636 1060,646 1069,680 1072,718 1066,762 1062,790 1069,825 1078,875 1080,925 1074,968 1055,1005 1026,1035 992,1060 958,1080 900,1080 875,1062 846,1035 828,1000 818,955 818,905 828,855 842,815 845,790 839,760 837,725 844,695 856,686 872,698 892,725 910,742 920,735 930,690 936,560 942,435 938,408 922,396 912,378 916,358 926,342 910,326 910,308"></polygon>
+      <polygon class="bedroom-hitbox" data-zone="3" points="1334,270 1352,270 1376,282 1400,302 1415,330 1416,365 1406,392 1399,412 1395,480 1393,565 1396,590 1412,578 1432,572 1449,582 1455,608 1448,635 1436,655 1446,685 1463,725 1468,768 1460,810 1440,845 1412,866 1375,878 1332,875 1296,858 1270,825 1258,782 1258,735 1270,690 1290,658 1288,638 1290,616 1306,608 1325,614 1342,598 1352,520 1358,430 1356,392 1342,376 1332,356 1338,336 1332,304 1330,280"></polygon>
+      <rect class="bedroom-hitbox" data-zone="4" x="1000" y="329" width="321" height="79"></rect>
+      <rect class="bedroom-hitbox" data-zone="5" x="1223" y="410" width="102" height="111"></rect>
+      <rect class="bedroom-hitbox" data-zone="6" x="1265" y="564" width="43" height="44"></rect>
+      <rect class="bedroom-hitbox" data-zone="7" x="288" y="180" width="365" height="309"></rect>
+      <rect class="bedroom-hitbox" data-zone="8" x="444" y="497" width="126" height="86"></rect>
+      <rect class="bedroom-hitbox" data-zone="9" x="530" y="593" width="61" height="76"></rect>
+      <rect class="bedroom-hitbox" data-zone="10" x="645" y="595" width="110" height="76"></rect>
+      <rect class="bedroom-hitbox" data-zone="11" x="563" y="778" width="109" height="135"></rect>
+      <rect class="bedroom-hitbox" data-zone="12" x="747" y="892" width="44" height="151"></rect>
+      <rect class="bedroom-hitbox" data-zone="13" x="232" y="737" width="156" height="224"></rect>
+      <circle class="bedroom-hitbox" data-zone="14" cx="263" cy="670" r="24"></circle>
+      <rect class="bedroom-hitbox" data-zone="15" x="743" y="365" width="94" height="135"></rect>
+      <rect class="bedroom-hitbox" data-zone="16" x="1292" y="149" width="123" height="90"></rect>
+      <rect class="bedroom-hitbox" data-zone="17" x="1457" y="149" width="108" height="151"></rect>
+      <rect class="bedroom-hitbox" data-zone="18" x="1344" y="0" width="217" height="113"></rect>
+      <rect class="bedroom-hitbox" data-zone="19" x="1459" y="354" width="104" height="73"></rect>
+      <polygon class="bedroom-hitbox" data-zone="20" points="1444,427 1567,443 1551,529 1544,531 1542,596 1473,590 1475,531 1428,528"></polygon>
+      <polygon class="bedroom-hitbox" data-zone="21" points="1574,432 1582,430 1592,446 1607,495 1632,452 1646,463 1653,472 1642,505 1622,540 1606,588 1597,650 1586,725 1577,795 1558,868 1542,922 1532,945 1492,947 1462,942 1457,928 1472,875 1492,825 1515,765 1532,705 1546,650 1562,585 1576,530 1581,490 1572,452"></polygon>
+      <rect class="bedroom-hitbox" data-zone="22" x="1121" y="667" width="142" height="107" rx="12" ry="12"></rect>
+    </svg>
+  </div>
+  <button type="button" id="bedroom-light-toggle">turn the light on</button>
+  <p id="bedroom-caption"></p>
+  <p id="bedroom-sleep-msg"></p>
+  <div id="bedroom-fade-overlay"></div>
+  <a class="back" href="#" id="back-link-bedroom">← retour</a>
+</div>
+
+<div id="page-nightmare">
+  <video id="nightmare-video" playsinline preload="auto"><source src="nightmare.mp4" type="video/mp4"></video>
+  <button type="button" id="nightmare-wakeup-btn">wake up</button>
+</div>
+
+<div id="page-resolution">
+  <video id="resolution-night-video" muted loop playsinline preload="auto"><source src="night.resolution.mp4" type="video/mp4"></video>
+  <div id="resolution-day-stage">
+    <video id="resolution-day-video" muted loop playsinline preload="auto"><source src="resolution.mp4" type="video/mp4"></video>
+    <svg id="resolution-hitboxes" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+      <rect class="resolution-hitbox" data-zone="1" x="755" y="0" width="483" height="290"></rect>
+      <polygon class="resolution-hitbox" data-zone="2" points="914,297 935,294 956,304 977,326 989,348 989,372 972,392 962,405 967,520 976,650 982,705 992,712 1008,690 1028,648 1046,636 1060,646 1069,680 1072,718 1066,762 1062,790 1069,825 1078,875 1080,925 1074,968 1055,1005 1026,1035 992,1060 958,1080 900,1080 875,1062 846,1035 828,1000 818,955 818,905 828,855 842,815 845,790 839,760 837,725 844,695 856,686 872,698 892,725 910,742 920,735 930,690 936,560 942,435 938,408 922,396 912,378 916,358 926,342 910,326 910,308"></polygon>
+      <polygon class="resolution-hitbox" data-zone="3" points="1334,270 1352,270 1376,282 1400,302 1415,330 1416,365 1406,392 1399,412 1395,480 1393,565 1396,590 1412,578 1432,572 1449,582 1455,608 1448,635 1436,655 1446,685 1463,725 1468,768 1460,810 1440,845 1412,866 1375,878 1332,875 1296,858 1270,825 1258,782 1258,735 1270,690 1290,658 1288,638 1290,616 1306,608 1325,614 1342,598 1352,520 1358,430 1356,392 1342,376 1332,356 1338,336 1332,304 1330,280"></polygon>
+      <rect class="resolution-hitbox" data-zone="4" x="1000" y="329" width="321" height="79"></rect>
+      <rect class="resolution-hitbox" data-zone="5" x="1223" y="410" width="102" height="111"></rect>
+      <rect class="resolution-hitbox" data-zone="6" x="1265" y="564" width="43" height="44"></rect>
+      <rect class="resolution-hitbox" data-zone="7" x="288" y="180" width="365" height="309"></rect>
+      <rect class="resolution-hitbox" data-zone="8" x="444" y="497" width="126" height="86"></rect>
+      <rect class="resolution-hitbox" data-zone="9" x="530" y="593" width="61" height="76"></rect>
+      <rect class="resolution-hitbox" data-zone="10" x="645" y="595" width="110" height="76"></rect>
+      <rect class="resolution-hitbox" data-zone="11" x="563" y="778" width="109" height="135"></rect>
+      <rect class="resolution-hitbox" data-zone="12" x="747" y="892" width="44" height="151"></rect>
+      <rect class="resolution-hitbox" data-zone="13" x="232" y="737" width="156" height="224"></rect>
+      <circle class="resolution-hitbox" data-zone="14" cx="263" cy="670" r="24"></circle>
+      <rect class="resolution-hitbox" data-zone="15" x="743" y="365" width="94" height="135"></rect>
+      <rect class="resolution-hitbox" data-zone="16" x="1292" y="149" width="123" height="90"></rect>
+      <rect class="resolution-hitbox" data-zone="17" x="1457" y="149" width="108" height="151"></rect>
+      <rect class="resolution-hitbox" data-zone="18" x="1344" y="0" width="217" height="113"></rect>
+      <rect class="resolution-hitbox" data-zone="19" x="1459" y="354" width="104" height="73"></rect>
+      <polygon class="resolution-hitbox" data-zone="20" points="1444,427 1567,443 1551,529 1544,531 1542,596 1473,590 1475,531 1428,528"></polygon>
+      <polygon class="resolution-hitbox" data-zone="21" points="1574,432 1582,430 1592,446 1607,495 1632,452 1646,463 1653,472 1642,505 1622,540 1606,588 1597,650 1586,725 1577,795 1558,868 1542,922 1532,945 1492,947 1462,942 1457,928 1472,875 1492,825 1515,765 1532,705 1546,650 1562,585 1576,530 1581,490 1572,452"></polygon>
+      <rect class="resolution-hitbox" data-zone="22" x="1121" y="667" width="142" height="107" rx="12" ry="12"></rect>
+    </svg>
+  </div>
+  <button type="button" id="resolution-light-toggle" style="display:none;">turn the light on</button>
+  <p id="resolution-caption"></p>
+  <a class="back" href="#" id="back-link-resolution" style="display:none;">← retour</a>
+</div>
+
+<div id="page-end">
+  <video id="end-vid-1" muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback><source src="end-vid-1.mp4" type="video/mp4"></video>
+  <p id="end-question">Who are you?</p>
+  <input type="text" id="end-input" autocomplete="off" spellcheck="false">
+  <button type="button" id="end-submit">enter</button>
+  <a class="back" href="#" id="back-link-end">← retour</a>
+</div>
+
+<div id="page-perf">
+  <video id="perf-bg-video" loop playsinline><source src="video-perf.mp4" type="video/mp4"></video>
+  <video class="perf-hold-video" id="perf-hold-1" muted loop playsinline preload="auto"><source src="video-perf-hold-1.mp4" type="video/mp4"></video>
+  <video class="perf-hold-video" id="perf-hold-2" muted loop playsinline preload="auto"><source src="video-perf-hold-2.mp4" type="video/mp4"></video>
+  <video class="perf-hold-video" id="perf-hold-3" muted loop playsinline preload="auto"><source src="video-perf-hold-3.mp4" type="video/mp4"></video>
+  <video class="perf-hold-video" id="perf-hold-4" muted loop playsinline preload="auto"><source src="video-perf-hold-4.mp4" type="video/mp4"></video>
+  <audio id="perf-hold-sound" loop preload="auto"><source src="son-hold.mp3" type="audio/mpeg"></audio>
+  <div id="perf-intro">
+    <p id="perf-intro-text">I think there's someone in the garden</p>
+  </div>
+  <button type="button" class="back-phrase" id="perf-please-msg">If you want him to go away, you're gonna have to say "please".</button>
+  <a class="back" href="#" id="back-link-perf">← retour</a>
+</div>
+
+<div id="page-please">
+  <video autoplay muted loop playsinline><source src="video-please.mp4" type="video/mp4"></video>
+  <div id="please-messages"></div>
+  <audio id="artifacts-reveal-sound" preload="auto"><source src="son-artfacts.mp3" type="audio/mpeg"></audio>
+  <div id="please-artifacts">
+    <div class="artifact-item" id="artifact-4"><video loop playsinline><source src="artfact-4.mp4" type="video/mp4"></video></div>
+    <div class="artifact-item" id="artifact-3"><video loop playsinline><source src="artfact-3.mp4" type="video/mp4"></video></div>
+    <div class="artifact-item" id="artifact-1"><video loop playsinline><source src="artfact-1.mp4" type="video/mp4"></video></div>
+    <div class="artifact-item" id="artifact-2"><video loop playsinline><source src="artfact-2.mp4" type="video/mp4"></video></div>
+  </div>
+  <button type="button" id="please-bed-msg">Now, let's go to bed.</button>
+  <a class="back" href="#" id="back-link-please">← retour</a>
+</div>
+
+<div id="page-artlife">
+  <video class="artlife-video" id="artlife-video" loop playsinline disablepictureinpicture disableremoteplayback><source src="vid-artlife.mp4" type="video/mp4"></video>
+  <button type="button" class="back-phrase" id="artlife-back-phrase" style="display:block;">i don't care</button>
+</div>
+
+<div id="page-artifact-2">
+  <p class="light-msg" id="light-msg-1">you made me lose my mind</p>
+  <p class="light-msg" id="light-msg-2">now I will cry forever</p>
+  <p class="light-msg" id="light-msg-3">stop hurting me</p>
+  <p class="light-msg" id="light-msg-4">somebody help me i'm trapped</p>
+  <p class="light-msg" id="light-msg-5">why is my face looking so wierd</p>
+  
+  <img id="light-display-img" src="" alt="">
+  <a class="back" href="#" id="back-link-artifact-2">← retour</a>
+</div>
+
+<div id="page-artifact-3">
+  <video autoplay muted loop playsinline><source src="vid-killed.mp4" type="video/mp4"></video>
+  <div id="stage-killed"></div>
+  <div id="killed-sentence">
+    <p class="killed-line">
+      <span class="killed-group" id="killed-g0">I can't recall</span>
+      <span class="killed-group" id="killed-g1">what a horse</span>
+      <span class="killed-group" id="killed-g2">looks like</span>
+    </p>
+    <p class="killed-line">
+      <span class="killed-group" id="killed-g3">Maybe</span>
+      <span class="killed-group" id="killed-g4">we've already</span>
+      <span class="killed-group" id="killed-g5">killed</span>
+      <span class="killed-group" id="killed-g6">them</span>
+      <span class="killed-group" id="killed-g7">all</span>
+    </p>
+  </div>
+  <a class="back" href="#" id="back-link-artifact-3">← retour</a>
+</div>
+
+<div id="page-note">
+  <div class="note-zone" id="note-zone-1" data-note="note-1"></div>
+  <div class="note-zone" id="note-zone-2" data-note="note-2"></div>
+  <div class="note-zone" id="note-zone-3" data-note="note-3"></div>
+  <div class="note-zone" id="note-zone-4" data-note="note-4"></div>
+  <audio id="sound-note-1" preload="auto"><source src="note-1.mp3" type="audio/mpeg"></audio>
+  <audio id="sound-note-2" preload="auto"><source src="note-2.mp3" type="audio/mpeg"></audio>
+  <audio id="sound-note-3" preload="auto"><source src="note-3.mp3" type="audio/mpeg"></audio>
+  <audio id="sound-note-4" preload="auto"><source src="note-4.mp3" type="audio/mpeg"></audio>
+  <img id="img-autism" src="img-autism.JPG" alt="">
+  <a class="back" href="#" id="back-link-note">← retour</a>
+</div>
+
+<script>
+(function(){
+  var word = "SUBLIME IN ALL PLACES SUBLIME IN ALL PLACES SUBLIME IN ALL PLACES DDDDDD";
+  var chars = word.split('').filter(function(c){ return c !== ' '; });
+  var stage = document.getElementById('stage');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var W = innerWidth, H = innerHeight;
+  var letters = [];
+
+  function rand(min, max){ return min + Math.random() * (max - min); }
+
+  var BOX = 12; 
+  var portalEl = document.getElementById('portal');
+
+  var sfxEls = [
+    document.getElementById('sfx-1'),
+    document.getElementById('sfx-2'),
+    document.getElementById('sfx-3'),
+    document.getElementById('sfx-4'),
+    document.getElementById('sfx-5')
+  ];
+  function playDropSfx(){
+    var base = sfxEls[Math.floor(Math.random() * sfxEls.length)];
+    var clip = base.cloneNode(true);
+    clip.volume = 0.8;
+    clip.play().catch(function(){});
+  }
+
+  function insideBox(x, y, pad){
+    var r = portalEl.getBoundingClientRect();
+    return x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad;
+  }
+
+  function buildLetters(){
+    stage.innerHTML = '';
+    letters = [];
+    W = innerWidth; H = innerHeight;
+    var margin = 0.08;
+    chars.forEach(function(ch){
+      var el = document.createElement('div');
+      el.className = 'letter';
+      el.textContent = ch;
+      stage.appendChild(el);
+      var startX, startY, tries = 0;
+      do{
+        startX = rand(W*margin, W*(1-margin));
+        startY = rand(H*margin, H*(1-margin));
+        tries++;
+      } while(insideBox(startX, startY, 12) && tries < 20);
+      var L = {
+        el: el, x: startX, y: startY, vx: rand(-0.4, 0.4), vy: rand(-0.4, 0.4),
+        depth: rand(0.7, 1.3), dragging: false, inBox: false, dragOffX: 0, dragOffY: 0,
+        lastDragX: 0, lastDragY: 0
+      };
+      letters.push(L);
+      attachDrag(el, L);
+    });
+  }
+
+  function attachDrag(el, L){
+    function down(clientX, clientY){
+      L.dragging = true; L.inBox = false;
+      el.classList.add('dragging');
+      L.dragOffX = clientX - L.x; L.dragOffY = clientY - L.y;
+      L.lastDragX = clientX; L.lastDragY = clientY;
+    }
+    function move(clientX, clientY){
+      if(!L.dragging) return;
+      var nx = clientX - L.dragOffX; var ny = clientY - L.dragOffY;
+      L.vx = nx - L.x; L.vy = ny - L.y;
+      L.x = nx; L.y = ny;
+    }
+    function up(){
+      if(!L.dragging) return;
+      L.dragging = false; el.classList.remove('dragging');
+      var cx = L.x + 7, cy = L.y + 7;
+      if(insideBox(cx, cy, 0)){
+        L.inBox = true; L.vx = 0; L.vy = 0;
+        if(needed.indexOf(L.el.textContent) !== -1){ playDropSfx(); }
+      } else { L.inBox = false; }
+    }
+    el.addEventListener('mousedown', function(e){ down(e.clientX, e.clientY); e.preventDefault(); });
+    window.addEventListener('mousemove', function(e){ move(e.clientX, e.clientY); });
+    window.addEventListener('mouseup', up);
+    el.addEventListener('touchstart', function(e){ var t = e.touches[0]; down(t.clientX, t.clientY); }, {passive:true});
+    window.addEventListener('touchmove', function(e){ if(L.dragging && e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY); }, {passive:true});
+    window.addEventListener('touchend', up);
+  }
+
+  buildLetters();
+  window.addEventListener('resize', function(){
+    W = innerWidth; H = innerHeight;
+    syncBedroomDayStage();
+    syncResolutionDayStage();
+  });
+
+  var solvedSublime = false;
+  var solvedPlease = false;
+  var solvedBed = false;
+  var needed = ['S','U','B','L','I','M','E']; 
+  var sublimeCounts = { S:1, U:1, B:1, L:1, I:1, M:1, E:1 };
+  var pleaseCounts  = { P:1, L:1, E:2, A:1, S:1 };
+  var bedCounts     = { B:1, E:1, D:1 };
+
+  function bounceOffBox(L){
+    var r = portalEl.getBoundingClientRect();
+    var radius = 8; var cx = L.x + 7, cy = L.y + 7;
+    var closestX = Math.min(Math.max(cx, r.left), r.right);
+    var closestY = Math.min(Math.max(cy, r.top), r.bottom);
+    var dx = cx - closestX, dy = cy - closestY;
+    var distSq = dx*dx + dy*dy;
+    if(distSq >= radius*radius) return;
+    var dist = Math.sqrt(distSq);
+    if(dist > 0.0001){
+      var nx = dx/dist, ny = dy/dist;
+      L.x = closestX + nx*radius - 7; L.y = closestY + ny*radius - 7;
+      var vDotN = L.vx*nx + L.vy*ny;
+      if(vDotN < 0){ L.vx = (L.vx - 2*vDotN*nx) * 0.7; L.vy = (L.vy - 2*vDotN*ny) * 0.7; }
+    } else {
+      var leftPen = cx - r.left, rightPen = r.right - cx;
+      var topPen = cy - r.top, bottomPen = r.bottom - cy;
+      var minPen = Math.min(leftPen, rightPen, topPen, bottomPen);
+      if(minPen === leftPen){ L.x = r.left - radius - 7; L.vx = -Math.abs(L.vx) - 0.5; }
+      else if(minPen === rightPen){ L.x = r.right + radius - 7; L.vx = Math.abs(L.vx) + 0.5; }
+      else if(minPen === topPen){ L.y = r.top - radius - 7; L.vy = -Math.abs(L.vy) - 0.5; }
+      else { L.y = r.bottom + radius - 7; L.vy = Math.abs(L.vy) + 0.5; }
+    }
+  }
+
+  function boxLetterCounts(){
+    var counts = {};
+    for(var i=0; i<letters.length; i++){
+      if(letters[i].inBox){
+        var ch = letters[i].el.textContent;
+        counts[ch] = (counts[ch] || 0) + 1;
+      }
+    }
+    return counts;
+  }
+
+  function satisfiesCounts(counts, required){
+    for(var ch in required){ if((counts[ch] || 0) < required[ch]) return false; }
+    return true;
+  }
+
+  function clearBox(){
+    for(var i=0; i<letters.length; i++){
+      var L = letters[i];
+      if(L.inBox){ L.inBox = false; L.vx = rand(-3, 3); L.vy = rand(-3, 3); }
+    }
+  }
+
+  function updatePortalState(){
+    if(solvedSublime && solvedPlease && solvedBed) return;
+    var counts = boxLetterCounts();
+    if(!solvedSublime && satisfiesCounts(counts, sublimeCounts)){
+      solvedSublime = true; clearBox();
+      setTimeout(function(){ navStack.push(currentView); showSecret(); }, 400);
+      return;
+    }
+    if(!solvedPlease && satisfiesCounts(counts, pleaseCounts)){
+      solvedPlease = true; clearBox();
+      setTimeout(function(){ navStack.push(currentView); showPlease(); }, 400);
+      return;
+    }
+    if(!solvedBed && satisfiesCounts(counts, bedCounts)){
+      solvedBed = true; clearBox();
+      setTimeout(function(){ navStack.push(currentView); showBedroom(); }, 400);
+    }
+  }
+
+  var currentView = 'home';
+  var navStack = [];
+  var allViewEls = {
+    'secret': document.getElementById('secret-view'),
+    'yes': document.getElementById('view-yes'),
+    'no': document.getElementById('view-no'),
+    'perf': document.getElementById('page-perf'),
+    'please': document.getElementById('page-please'),
+    'artifact-1': document.getElementById('page-artlife'),
+    'artifact-2': document.getElementById('page-artifact-2'),
+    'artifact-3': document.getElementById('page-artifact-3'),
+    'note': document.getElementById('page-note'),
+    'being': document.getElementById('page-being'),
+    'here': document.getElementById('page-here'),
+    'clefs': document.getElementById('page-clefs'),
+    'thesurface': document.getElementById('page-thesurface'),
+    'ofstone': document.getElementById('page-ofstone'),
+    'bedroom': document.getElementById('page-bedroom'),
+    'nightmare': document.getElementById('page-nightmare'),
+    'resolution': document.getElementById('page-resolution'),
+    'end': document.getElementById('page-end')
+  };
+
+  function clearAllViewClasses(){
+    document.body.classList.remove('opened', 'v-secret', 'v-yes', 'v-no', 'v-perf', 'v-please', 'v-artifact-1', 'v-artifact-2', 'v-artifact-3', 'v-note', 'v-being', 'v-here', 'v-clefs', 'v-thesurface', 'v-ofstone', 'v-bedroom', 'v-nightmare', 'v-resolution', 'v-end');
+    Object.keys(allViewEls).forEach(function(key){
+      var el = allViewEls[key];
+      el.style.opacity = '0'; el.style.pointerEvents = 'none';
+    });
+    document.getElementById('yes-img').style.pointerEvents = 'none';
+    document.getElementById('perf-intro').style.pointerEvents = 'none';
+    document.getElementById('artlife-video').pause();
+    
+    stopKilledSounds();
+    document.getElementById('son-lose').pause();
+    document.getElementById('son-lose').currentTime = 0;
+
+    // Reset corridor
+    document.getElementById('corridor-video').pause();
+    document.getElementById('corridor-video').style.display = 'none';
+    document.getElementById('corridor-video-2').pause();
+    document.getElementById('corridor-video-2').style.display = 'none';
+    document.getElementById('corridor-audio').pause();
+    document.getElementById('msg-being').style.display = 'none';
+    document.getElementById('msg-here').style.display = 'none';
+
+    // RESET NOUVEAUX SONS
+    const s1 = document.getElementById('thesurface-son');
+    s1.pause(); s1.currentTime = 0;
+    const s2 = document.getElementById('ofstone-son');
+    s2.pause(); s2.currentTime = 0;
+
+    // Reset Bedroom
+    cancelBedroomSleepSequence();
+    var bNightVid = document.getElementById('bedroom-night-video');
+    var bDayStage = document.getElementById('bedroom-day-stage');
+    var bDayVid = document.getElementById('bedroom-day-video');
+    var bCaption = document.getElementById('bedroom-caption');
+    bNightVid.pause(); bNightVid.style.display = 'none';
+    bDayVid.pause(); bDayStage.style.display = 'none';
+    bCaption.style.display = 'none'; bCaption.textContent = '';
+    bedroomLightOn = false;
+    bedroomHasVisitedDay = false;
+    document.getElementById('bedroom-light-toggle').style.display = 'none';
+    document.getElementById('back-link-bedroom').style.display = 'none';
+    var sNightBed = document.getElementById('son-night-bedroom');
+    sNightBed.pause(); sNightBed.currentTime = 0;
+    var sDayBed = document.getElementById('son-bedroom');
+    sDayBed.pause(); sDayBed.currentTime = 0;
+
+    // Reset Nightmare
+    var nVid = document.getElementById('nightmare-video');
+    var nWakeBtn = document.getElementById('nightmare-wakeup-btn');
+    nVid.pause(); nVid.currentTime = 0; nVid.style.display = 'none';
+    nWakeBtn.style.display = 'none';
+
+    // Reset Resolution
+    var rNightVid = document.getElementById('resolution-night-video');
+    var rDayStage = document.getElementById('resolution-day-stage');
+    var rDayVid = document.getElementById('resolution-day-video');
+    var rCaption = document.getElementById('resolution-caption');
+    rNightVid.pause(); rNightVid.style.display = 'none';
+    rDayVid.pause(); rDayStage.style.display = 'none';
+    rCaption.style.display = 'none'; rCaption.textContent = '';
+    resolutionLightOn = false;
+    document.getElementById('resolution-light-toggle').style.display = 'none';
+    document.getElementById('back-link-resolution').style.display = 'none';
+    var sRes = document.getElementById('son-resolution');
+    if(currentTrack === sRes){ currentTrack = null; }
+    sRes.pause(); sRes.currentTime = 0;
+
+    // Reset End
+    resetEndPage();
+
+    // Reset Clefs (Visuel uniquement, clefsIndex est préservé pour le retour en arrière)
+    var clefVid = document.getElementById('clefs-bg-video');
+    clefVid.pause();
+    clefVid.style.display = 'none';
+    document.getElementById('clefs-intro-container').style.display = 'none';
+    document.getElementById('clefs-msg').style.display = 'none';
+    document.getElementById('clefs-text-container').innerHTML = '';
+    document.getElementById('clefs-lang-switcher').style.display = 'none';
+    document.getElementById('link-thesurface').style.display = 'none';
+    document.getElementById('link-ofstone').style.display = 'none';
+    clefsVideoStarted = false;
+  }
+
+  function revealView(key){
+    document.body.classList.add('opened', 'v-' + key);
+    var el = allViewEls[key];
+    el.style.opacity = '1'; el.style.pointerEvents = 'auto';
+  }
+
+  function goHome(){
+    clearAllViewClasses();
+    clefsIndex = 0; // Reset définitif de l'index des clefs seulement au retour à l'accueil
+    solvedSublime = false; solvedPlease = false; solvedBed = false;
+    resetYesSequence(); switchTrack(bgmHome);
+    perfBgVideo.pause(); perfHideOverlay();
+    clearTimeout(perfHoldTimer);
+    perfPleaseMsg.style.display = 'none';
+    artifactsRevealSound.pause();
+    currentView = 'home'; navStack = [];
+  }
+
+  function showSecret(){ clearAllViewClasses(); revealView('secret'); switchTrack(bgmSecret); enterSecretPage(); currentView = 'secret'; }
+  function showYes(){ clearAllViewClasses(); revealView('yes'); switchTrack(bgmYes); enterYesSequence(); currentView = 'yes'; }
+  
+  function showNo(){ 
+    clearAllViewClasses(); 
+    revealView('no'); 
+    silenceAmbient(); 
+    currentView = 'no'; 
+
+    var corrVid1 = document.getElementById('corridor-video');
+    var corrVid2 = document.getElementById('corridor-video-2');
+    var corrAud = document.getElementById('corridor-audio');
+    var msgBeing = document.getElementById('msg-being');
+    var msgHere = document.getElementById('msg-here');
+    
+    msgBeing.style.display = 'none';
+    msgHere.style.display = 'none';
+    corrVid2.style.display = 'none';
+
+    corrVid1.style.display = 'block';
+    corrVid1.currentTime = 0;
+    corrVid1.play().catch(function(){});
+    
+    if(soundOn){
+      corrAud.currentTime = 0;
+      corrAud.play().catch(function(){});
+    }
+
+    corrVid1.onended = function(){
+      corrVid1.style.display = 'none';
+      corrAud.pause();
+      
+      corrVid2.style.display = 'block';
+      corrVid2.currentTime = 0;
+      corrVid2.play().catch(function(){});
+      
+      setTimeout(function(){
+        if(currentView === 'no'){
+            msgBeing.style.display = 'block';
+            msgHere.style.display = 'block';
+        }
+      }, 3000);
+    };
+  }
+
+  function showBeing(){ clearAllViewClasses(); revealView('being'); enterBeingPage(); currentView = 'being'; }
+  
+  /* ---------------- PAGE CLEFS LOGIC ---------------- */
+  var clefsPhrasesENG = [
+    "I left the red tree.",
+    "I had to leave quickly. I only had time to gather the jewels and tie them to my head.",
+    "I'm not sure what I experienced afterward was ever real.",
+    "Actually, I'm not sure it was ever real to begin with.",
+    "I learned something. When you're safe, play the notes in the right order, and you'll know.",
+    "Ever since then, the light has felt peculiar. There's something... unnatural about it.",
+    "Am I being born again?",
+    "What was that red tree?",
+    "When I was looking into a mirror, I could see it.",
+    "Now, I see nothing but darkness.",
+    "Sometimes, in the darkness, I catch sight of a white figure.",
+    "It seems full of life, mystical in its beauty, sorrowful in the way it wanders through the dark.",
+    "I can't make it out very well.",
+    "Is it a horse?"
+  ];
+  var clefsPhrasesFR = [
+    "J’ai quitté l’arbre rouge.",
+    "J’ai dû partir vite. Je n’eus que le temps de réunir les bijoux et de les accrocher à ma tête.",
+    "Je ne suis pas sûr que ce que j’ai vécu entre-temps ait vraiment été réel.",
+    "D’ailleurs, je ne suis pas non plus sûr que ça l’ait été avant.",
+    "J’ai appris quelque chose : quand vous serez en sécurité, faites les notes dans le bon ordre, et vous saurez.",
+    "Depuis, la lumière me semble singulière. Il y a quelque chose de... pas naturel.",
+    "Est-ce que je nais à nouveau ?",
+    "Quel était cet arbre rouge ?",
+    "Face à un miroir, je le voyais.",
+    "Maintenant, je ne vois plus que l’obscurité.",
+    "Parfois, dans l’obscurité, j’aperçois une forme blanche.",
+    "Elle semble pleine de vie, mystique par sa beauté, triste par son égarement dans le noir.",
+    "Je ne distingue pas très bien.",
+    "Est-ce un cheval ?"
+  ];
+
+  var clefsIndex = 0;
+  var clefsVideoStarted = false;
+  var currentClefsLang = 'ENG';
+
+  function showClefs(){ 
+    clearAllViewClasses(); 
+    revealView('clefs'); 
+    currentView = 'clefs'; 
+    enterClefsPage();
+  }
+
+  function renderClefsText() {
+    var textContainer = document.getElementById('clefs-text-container');
+    textContainer.innerHTML = '';
+    var list = (currentClefsLang === 'ENG') ? clefsPhrasesENG : clefsPhrasesFR;
+    for(var i=0; i < clefsIndex; i++) {
+        var lineEl = document.createElement('p');
+        lineEl.className = 'clefs-line';
+        lineEl.textContent = list[i];
+        textContainer.appendChild(lineEl);
+    }
+    // Afficher les liens si texte complet
+    if(clefsIndex >= clefsPhrasesENG.length) {
+        document.getElementById('link-thesurface').style.display = 'block';
+        document.getElementById('link-ofstone').style.display = 'block';
+    }
+  }
+
+  function enterClefsPage() {
+    var introCont = document.getElementById('clefs-intro-container');
+    var msg = document.getElementById('clefs-msg');
+    var vid = document.getElementById('clefs-bg-video');
+    var switcher = document.getElementById('clefs-lang-switcher');
+
+    updateLangButtons();
+
+    // Logique de retour : si clefsIndex > 0, on court-circuite l'intro
+    if(clefsIndex > 0) {
+        introCont.style.display = 'none';
+        msg.style.display = 'none';
+        vid.style.display = 'block';
+        switcher.style.display = 'flex';
+        vid.currentTime = 0;
+        vid.play().catch(function(){});
+        clefsVideoStarted = true;
+        renderClefsText();
+    } else {
+        introCont.style.display = 'flex';
+        msg.style.display = 'none';
+        vid.style.display = 'none';
+        switcher.style.display = 'none';
+
+        setTimeout(function() {
+          if(currentView === 'clefs') {
+            msg.style.display = 'block';
+          }
+        }, 2000);
+
+        msg.onclick = function(e) {
+          e.stopPropagation();
+          msg.style.display = 'none';
+          introCont.style.display = 'none';
+          vid.style.display = 'block';
+          switcher.style.display = 'flex';
+          vid.currentTime = 0;
+          vid.play().catch(function(){});
+          clefsVideoStarted = true;
+        };
+    }
+  }
+
+  /* ---------------- LOGIQUE LANGUES GLOBALE ---------------- */
+  function updateLangButtons() {
+    document.querySelectorAll('.btn-eng-cls').forEach(b => b.classList.toggle('active', currentClefsLang === 'ENG'));
+    document.querySelectorAll('.btn-fr-cls').forEach(b => b.classList.toggle('active', currentClefsLang === 'FR'));
+    
+    if(currentView === 'clefs') renderClefsText();
+    if(currentView === 'thesurface') updateTheSurfaceImg();
+    if(currentView === 'ofstone') updateOfStoneImg();
+  }
+
+  document.querySelectorAll('.btn-eng-cls').forEach(btn => {
+    btn.addEventListener('click', function(e){
+        e.stopPropagation();
+        currentClefsLang = 'ENG';
+        updateLangButtons();
+    });
+  });
+
+  document.querySelectorAll('.btn-fr-cls').forEach(btn => {
+    btn.addEventListener('click', function(e){
+        e.stopPropagation();
+        currentClefsLang = 'FR';
+        updateLangButtons();
+    });
+  });
+
+  document.getElementById('page-clefs').addEventListener('click', function(e){
+    if(!clefsVideoStarted) return;
+    if(e.target.closest && (e.target.closest('.back') || e.target.closest('.lang-switch-container') || e.target.closest('.clefs-extra-link'))) return;
+    if(clefsIndex < clefsPhrasesENG.length){
+      clefsIndex++;
+      renderClefsText();
+    }
+  });
+
+  /* ---------------- THE SURFACE / OF STONE LOGIC ---------------- */
+  function showTheSurface(){
+    clearAllViewClasses();
+    revealView('thesurface');
+    currentView = 'thesurface';
+    updateTheSurfaceImg();
+    switchTrack(document.getElementById('thesurface-son'));
+  }
+  function updateTheSurfaceImg(){
+    const img = document.getElementById('thesurface-img');
+    img.src = (currentClefsLang === 'ENG') ? 'thesurface-txt.jpg' : 'thesurface-txtfr.jpg';
+  }
+
+  function showOfStone(){
+    clearAllViewClasses();
+    revealView('ofstone');
+    currentView = 'ofstone';
+    updateOfStoneImg();
+    switchTrack(document.getElementById('ofstone-son'));
+  }
+  function updateOfStoneImg(){
+    const img = document.getElementById('ofstone-img');
+    img.src = (currentClefsLang === 'ENG') ? 'ofstone-txt.jpg' : 'ofstone-txtfr.jpg';
+  }
+
+  document.getElementById('link-thesurface').addEventListener('click', function(e){
+    e.stopPropagation(); navStack.push(currentView); showTheSurface();
+  });
+  document.getElementById('link-ofstone').addEventListener('click', function(e){
+    e.stopPropagation(); navStack.push(currentView); showOfStone();
+  });
+
+  document.getElementById('back-link-thesurface').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
+  document.getElementById('back-link-ofstone').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
+
+  /* ---------------- BEDROOM, NIGHTMARE, RESOLUTION & END LOGIC ---------------- */
+  var pageBedroomEl = document.getElementById('page-bedroom');
+  var bedroomNightVideo = document.getElementById('bedroom-night-video');
+  var bedroomDayStage = document.getElementById('bedroom-day-stage');
+  var bedroomDayVideo = document.getElementById('bedroom-day-video');
+  var bedroomHitboxesEl = document.getElementById('bedroom-hitboxes');
+  var bedroomCaptionEl = document.getElementById('bedroom-caption');
+  var bedroomSleepMsgEl = document.getElementById('bedroom-sleep-msg');
+  var bedroomFadeOverlayEl = document.getElementById('bedroom-fade-overlay');
+  var bedroomLightBtn = document.getElementById('bedroom-light-toggle');
+  var bedroomBackLink = document.getElementById('back-link-bedroom');
+  var nightmareVideo = document.getElementById('nightmare-video');
+  var nightmareWakeupBtn = document.getElementById('nightmare-wakeup-btn');
+  var pageResolutionEl = document.getElementById('page-resolution');
+  var resolutionNightVideo = document.getElementById('resolution-night-video');
+  var resolutionDayStage = document.getElementById('resolution-day-stage');
+  var resolutionDayVideo = document.getElementById('resolution-day-video');
+  var resolutionHitboxesEl = document.getElementById('resolution-hitboxes');
+  var resolutionCaptionEl = document.getElementById('resolution-caption');
+  var resolutionLightBtn = document.getElementById('resolution-light-toggle');
+  var resolutionBackLink = document.getElementById('back-link-resolution');
+  var sonNightBedroom = document.getElementById('son-night-bedroom');
+  var sonBedroom = document.getElementById('son-bedroom');
+  var sonResolution = document.getElementById('son-resolution');
+  var sfxBedroomOn = document.getElementById('switch-sfx-3');
+  var sfxBedroomOff = document.getElementById('switch-sfx-4');
+  var sfxBedroomDefault = document.getElementById('sfx-bedroom');
+  var sfxHorse = document.getElementById('sfx-horse');
+  var sfxBedroomSpecial = {
+    '2': document.getElementById('sfx-bedroom-2'),
+    '3': document.getElementById('sfx-bedroom-3'),
+    '4': document.getElementById('sfx-bedroom-4'),
+    '22': document.getElementById('sfx-bedroom-22')
+  };
+  var bedroomTexts = {
+    '1': "Grandpa used to work with planes and rockets, or space stuff, well, I don't really remember anymore.",
+    '2': "This guitar is gathering dust, and it's out of tune.",
+    '3': "This mandolin is beautiful, but it doesn't sound that great.",
+    '4': "I found these flutes among my dad's old things. He never showed them to me. They have that lovely smell of old wood.",
+    '5': "In motion. I’m not anymore. Am I?",
+    '6': "My relationships have just been a reflection of who I really am: a guy on the spectrum. But now that I'm saying it, nobody wants to hear it. And that really pisses me off.",
+    '7': "Van Gogh only became famous after he died, and that doesn't reassure me at all.",
+    '8': "Sometimes I wish I had the life of a meteorite.",
+    '9': "My dad had great taste in music. A great guy. Not a great dad, but a great guy.",
+    '10': "Pink Floyd was the soundtrack to my big phases of derealization. It made them feel normal. It just felt like i was a kid again.",
+    '11': "Cut me in half, and that’s what you’ll found inside.",
+    '12': "Three Earths: that's the minimum number of planets it would take to satisfy humanity's destructive whims.",
+    '13': "I painted my only lucid dream. I was flying around giant skeletons. I never finished the painting, though.",
+    '14': "Crazy yo-yo tricks!!",
+    '15': "English lets me say things in a more reserved way. It's more comfortable, if you absolutely need an explanation. But art is the language. It doesn't explain itself. Yet here I am explaining myself.",
+    '16': "My mom was just a child. Deep down, she still is. Thinking about it always makes me sad.",
+    '17': "One day, I'll play at that festival.",
+    '18': "Car, vroom vroom, fast, manly",
+    '19': "My sisters, back before I existed.",
+    '20': "A bad self-portrait. One of my eyes is way too high up. I'm still pretty proud of it, though",
+    '21': "I can't stand hunters. I wish they'd just kill each other off.",
+    '22': "I can feel something like a layer of static electricity under my fingers. What is it?"
+  };
+  var bedroomLightOn = false;
+  var bedroomHasVisitedDay = false;
+  var bedroomSleepTimers = [];
+  var resolutionLightOn = false;
+
+  sonNightBedroom.volume = 0.6;
+  sonBedroom.volume = 0.6;
+  sonResolution.volume = 0.6;
+
+  function syncBedroomDayStage(){
+    var vw = bedroomDayVideo.videoWidth || 16;
+    var vh = bedroomDayVideo.videoHeight || 9;
+    var winW = window.innerWidth;
+    var winH = window.innerHeight;
+    var videoRatio = vw / vh;
+    var winRatio = winW / winH;
+    var w, h;
+    if(winRatio > videoRatio){
+      w = winW;
+      h = winW / videoRatio;
+    } else {
+      h = winH;
+      w = winH * videoRatio;
+    }
+    bedroomDayStage.style.width = w + 'px';
+    bedroomDayStage.style.height = h + 'px';
+  }
+  bedroomDayVideo.addEventListener('loadedmetadata', syncBedroomDayStage);
+  syncBedroomDayStage();
+
+  function syncResolutionDayStage(){
+    var vw = resolutionDayVideo.videoWidth || 16;
+    var vh = resolutionDayVideo.videoHeight || 9;
+    var winW = window.innerWidth;
+    var winH = window.innerHeight;
+    var videoRatio = vw / vh;
+    var winRatio = winW / winH;
+    var w, h;
+    if(winRatio > videoRatio){
+      w = winW;
+      h = winW / videoRatio;
+    } else {
+      h = winH;
+      w = winH * videoRatio;
+    }
+    resolutionDayStage.style.width = w + 'px';
+    resolutionDayStage.style.height = h + 'px';
+  }
+  resolutionDayVideo.addEventListener('loadedmetadata', syncResolutionDayStage);
+  syncResolutionDayStage();
+
+  function hideBedroomCaption(){
+    bedroomCaptionEl.style.display = 'none';
+    bedroomCaptionEl.textContent = '';
+  }
+
+  function hideResolutionCaption(){
+    resolutionCaptionEl.style.display = 'none';
+    resolutionCaptionEl.textContent = '';
+  }
+
+  function cancelBedroomSleepSequence(){
+    bedroomSleepTimers.forEach(function(id){ clearTimeout(id); });
+    bedroomSleepTimers = [];
+    bedroomSleepMsgEl.style.display = 'none';
+    bedroomSleepMsgEl.textContent = '';
+    bedroomFadeOverlayEl.style.transition = 'none';
+    bedroomFadeOverlayEl.style.opacity = '0';
+    bedroomFadeOverlayEl.style.display = 'none';
+    bedroomLightBtn.style.pointerEvents = '';
+    bedroomBackLink.style.pointerEvents = '';
+  }
+
+  function startBedroomSleepSequence(){
+    cancelBedroomSleepSequence();
+
+    bedroomSleepTimers.push(setTimeout(function(){
+      if(currentView === 'bedroom' && !bedroomLightOn){
+        bedroomSleepMsgEl.textContent = "I'm so tired";
+        bedroomSleepMsgEl.style.display = 'block';
+      }
+    }, 4000));
+
+    bedroomSleepTimers.push(setTimeout(function(){
+      if(currentView === 'bedroom' && !bedroomLightOn){
+        bedroomSleepMsgEl.textContent = "I think I'm falling asleep";
+        bedroomSleepMsgEl.style.display = 'block';
+      }
+    }, 10000));
+
+    bedroomSleepTimers.push(setTimeout(function(){
+      if(currentView === 'bedroom' && !bedroomLightOn){
+        bedroomSleepMsgEl.textContent = "i'm expanding";
+        bedroomSleepMsgEl.style.display = 'block';
+      }
+    }, 16000));
+
+    bedroomSleepTimers.push(setTimeout(function(){
+      if(currentView === 'bedroom' && !bedroomLightOn){
+        bedroomLightBtn.style.display = 'none';
+        bedroomLightBtn.style.pointerEvents = 'none';
+        bedroomBackLink.style.display = 'none';
+        bedroomBackLink.style.pointerEvents = 'none';
+
+        bedroomFadeOverlayEl.style.transition = 'none';
+        bedroomFadeOverlayEl.style.opacity = '0';
+        bedroomFadeOverlayEl.style.display = 'block';
+        void bedroomFadeOverlayEl.offsetWidth;
+        bedroomFadeOverlayEl.style.transition = 'opacity 5s linear';
+        bedroomFadeOverlayEl.style.opacity = '1';
+      }
+    }, 20000));
+
+    bedroomSleepTimers.push(setTimeout(function(){
+      if(currentView === 'bedroom' && !bedroomLightOn){
+        navStack.push('bedroom');
+        showNightmare();
+      }
+    }, 25000));
+  }
+
+  function enterBedroomPage(){
+    cancelBedroomSleepSequence();
+    bedroomLightOn = false;
+    bedroomHasVisitedDay = false;
+    bedroomLightBtn.textContent = 'turn the light on';
+    bedroomLightBtn.style.display = 'block';
+    bedroomBackLink.style.display = 'block';
+    hideBedroomCaption();
+    bedroomDayVideo.pause();
+    bedroomDayStage.style.display = 'none';
+    bedroomNightVideo.style.display = 'block';
+    bedroomNightVideo.currentTime = 0;
+    bedroomNightVideo.play().catch(function(){});
+    switchTrack(sonNightBedroom);
+  }
+
+  function showBedroom(){
+    clearAllViewClasses();
+    revealView('bedroom');
+    enterBedroomPage();
+    currentView = 'bedroom';
+  }
+
+  function showNightmare(){
+    clearAllViewClasses();
+    silenceAmbient();
+    revealView('nightmare');
+    currentView = 'nightmare';
+    nightmareWakeupBtn.style.display = 'none';
+    nightmareVideo.style.display = 'block';
+    nightmareVideo.muted = !soundOn;
+    nightmareVideo.currentTime = 0;
+    nightmareVideo.play().catch(function(){});
+  }
+
+  nightmareVideo.addEventListener('ended', function(){
+    if(currentView !== 'nightmare') return;
+    nightmareVideo.style.display = 'none';
+    nightmareWakeupBtn.style.display = 'block';
+  });
+
+  nightmareWakeupBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    showResolution();
+  });
+
+  function enterResolutionPage(){
+    resolutionLightOn = false;
+    resolutionLightBtn.textContent = 'turn the light on';
+    resolutionLightBtn.style.display = 'block';
+    resolutionBackLink.style.display = 'block';
+    hideResolutionCaption();
+    resolutionDayVideo.pause();
+    resolutionDayStage.style.display = 'none';
+    resolutionNightVideo.style.display = 'block';
+    resolutionNightVideo.currentTime = 0;
+    resolutionNightVideo.play().catch(function(){});
+    switchTrack(sonResolution);
+  }
+
+  function showResolution(){
+    clearAllViewClasses();
+    revealView('resolution');
+    enterResolutionPage();
+    currentView = 'resolution';
+  }
+
+  var endQuestionEl = document.getElementById('end-question');
+  var endInputEl = document.getElementById('end-input');
+  var endSubmitBtn = document.getElementById('end-submit');
+  var endVid1El = document.getElementById('end-vid-1');
+  var endTimers = [];
+  var endSubmitted = false;
+
+  function resetEndPage(){
+    endTimers.forEach(function(id){ clearTimeout(id); });
+    endTimers = [];
+    endSubmitted = false;
+    endQuestionEl.style.display = 'none';
+    endInputEl.style.display = 'none';
+    endInputEl.value = '';
+    endSubmitBtn.style.display = 'none';
+    endVid1El.pause();
+    endVid1El.currentTime = 0;
+    endVid1El.style.display = 'none';
+  }
+
+  function enterEndPage(){
+    resetEndPage();
+    endTimers.push(setTimeout(function(){
+      if(currentView === 'end' && !endSubmitted){
+        endQuestionEl.style.display = 'block';
+      }
+    }, 4000));
+    endTimers.push(setTimeout(function(){
+      if(currentView === 'end' && !endSubmitted){
+        endInputEl.style.display = 'block';
+        endInputEl.focus();
+      }
+    }, 6000));
+  }
+
+  function submitEndName(){
+    if(endSubmitted) return;
+    var val = endInputEl.value.trim();
+    if(!val) return;
+    endSubmitted = true;
+
+    fetch('https://docs.google.com/forms/d/e/1FAIpQLSfAEnCMQGCVuLItBNsT429n54d5AFTPGsxtm1I8VBBdXQKfvg/formResponse', {
+      method: 'POST',
+      mode: 'no-cors',
+      body: new URLSearchParams({ 'entry.1173229412': val })
+    }).catch(function(){});
+
+    endQuestionEl.style.display = 'none';
+    endInputEl.style.display = 'none';
+    endSubmitBtn.style.display = 'none';
+    endVid1El.style.display = 'block';
+    endVid1El.currentTime = 0;
+    endVid1El.play().catch(function(){});
+  }
+
+  endInputEl.addEventListener('input', function(){
+    if(endSubmitted) return;
+    if(endInputEl.value.trim().length > 0){
+      endSubmitBtn.style.display = 'block';
+    } else {
+      endSubmitBtn.style.display = 'none';
+    }
+  });
+
+  endInputEl.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      submitEndName();
+    }
+  });
+
+  endSubmitBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    submitEndName();
+  });
+
+  function showEnd(){
+    clearAllViewClasses();
+    silenceAmbient();
+    revealView('end');
+    currentView = 'end';
+    enterEndPage();
+  }
+
+  bedroomLightBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    if(!bedroomLightOn){
+      cancelBedroomSleepSequence();
+      bedroomLightOn = true;
+      bedroomHasVisitedDay = true;
+      bedroomLightBtn.textContent = 'turn the light off';
+      hideBedroomCaption();
+      if(soundOn) sfxBedroomOn.cloneNode(true).play().catch(function(){});
+      bedroomNightVideo.pause();
+      bedroomNightVideo.style.display = 'none';
+      syncBedroomDayStage();
+      bedroomDayStage.style.display = 'block';
+      bedroomDayVideo.currentTime = 0;
+      bedroomDayVideo.play().catch(function(){});
+      switchTrack(sonBedroom);
+    } else {
+      bedroomLightOn = false;
+      bedroomLightBtn.textContent = 'turn the light on';
+      hideBedroomCaption();
+      if(soundOn) sfxBedroomOff.cloneNode(true).play().catch(function(){});
+      bedroomDayVideo.pause();
+      bedroomDayStage.style.display = 'none';
+      bedroomNightVideo.style.display = 'block';
+      bedroomNightVideo.currentTime = 0;
+      bedroomNightVideo.play().catch(function(){});
+      switchTrack(sonNightBedroom);
+      if(bedroomHasVisitedDay){
+        startBedroomSleepSequence();
+      }
+    }
+  });
+
+  resolutionLightBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    if(!resolutionLightOn){
+      resolutionLightOn = true;
+      resolutionLightBtn.textContent = 'turn the light off';
+      hideResolutionCaption();
+      if(soundOn) sfxBedroomOn.cloneNode(true).play().catch(function(){});
+      resolutionNightVideo.pause();
+      resolutionNightVideo.style.display = 'none';
+      syncResolutionDayStage();
+      resolutionDayStage.style.display = 'block';
+      resolutionDayVideo.currentTime = 0;
+      resolutionDayVideo.play().catch(function(){});
+      switchTrack(sonResolution);
+    } else {
+      resolutionLightOn = false;
+      resolutionLightBtn.textContent = 'turn the light on';
+      hideResolutionCaption();
+      if(soundOn) sfxBedroomOff.cloneNode(true).play().catch(function(){});
+      resolutionDayVideo.pause();
+      resolutionDayStage.style.display = 'none';
+      resolutionNightVideo.style.display = 'block';
+      resolutionNightVideo.currentTime = 0;
+      resolutionNightVideo.play().catch(function(){});
+      switchTrack(sonResolution);
+    }
+  });
+
+  document.querySelectorAll('.bedroom-hitbox').forEach(function(shape){
+    shape.addEventListener('click', function(e){
+      if(!bedroomLightOn) return;
+      e.stopPropagation();
+      var zoneId = shape.getAttribute('data-zone');
+      var txt = bedroomTexts[zoneId];
+      if(txt){
+        bedroomCaptionEl.textContent = txt;
+        bedroomCaptionEl.style.display = 'block';
+      }
+      if(soundOn){
+        var baseSfx = sfxBedroomSpecial[zoneId] || sfxBedroomDefault;
+        if(baseSfx){
+          var clip = baseSfx.cloneNode(true);
+          clip.volume = 0.8;
+          clip.play().catch(function(){});
+        }
+      }
+    });
+  });
+
+  document.querySelectorAll('.resolution-hitbox').forEach(function(shape){
+    shape.addEventListener('click', function(e){
+      if(!resolutionLightOn) return;
+      e.stopPropagation();
+      var zoneId = shape.getAttribute('data-zone');
+      if(zoneId === '22'){
+        if(soundOn && sfxHorse){
+          var horseClip = sfxHorse.cloneNode(true);
+          horseClip.volume = 0.8;
+          horseClip.play().catch(function(){});
+        }
+        navStack.push(currentView);
+        showEnd();
+        return;
+      }
+      resolutionCaptionEl.textContent = '...';
+      resolutionCaptionEl.style.display = 'block';
+      if(soundOn){
+        var baseSfx = sfxBedroomSpecial[zoneId] || sfxBedroomDefault;
+        if(baseSfx){
+          var clip = baseSfx.cloneNode(true);
+          clip.volume = 0.8;
+          clip.play().catch(function(){});
+        }
+      }
+    });
+  });
+
+  pageBedroomEl.addEventListener('click', function(e){
+    if(!bedroomLightOn) return;
+    if(e.target.closest && (e.target.closest('.back') || e.target.closest('#bedroom-light-toggle') || e.target.closest('.bedroom-hitbox'))) return;
+    hideBedroomCaption();
+  });
+
+  pageResolutionEl.addEventListener('click', function(e){
+    if(!resolutionLightOn) return;
+    if(e.target.closest && (e.target.closest('.back') || e.target.closest('#resolution-light-toggle') || e.target.closest('.resolution-hitbox'))) return;
+    hideResolutionCaption();
+  });
+
+
+  /* ---------------- RESTE DE LA LOGIQUE ---------------- */
+
+  function showHere(){ clearAllViewClasses(); revealView('here'); currentView = 'here'; }
+  function showPerf(){ clearAllViewClasses(); revealView('perf'); enterPerfPage(); currentView = 'perf'; }
+  function showPlease(){ clearAllViewClasses(); revealView('please'); switchTrack(bgmHome); enterPleasePage(); currentView = 'please'; }
+  
+  function showArtifact(n){
+    if(n === '1' || n === '2' || n === '3'){
+      visitedArtifacts[n] = true;
+    }
+    clearAllViewClasses();
+    revealView('artifact-' + n);
+    if(n === '1'){
+      silenceAmbient();
+      var artlifeVideo = document.getElementById('artlife-video');
+      artlifeVideo.muted = false; artlifeVideo.currentTime = 0; artlifeVideo.play().catch(function(){});
+    } else if(n === '3'){
+      switchTrack(bgmHome);
+      enterKilledPage(); 
+    } else if(n === '2'){
+      switchTrack(bgmHome);
+      enterArtifact2();
+    } else {
+      switchTrack(bgmHome);
+    }
+    currentView = 'artifact-' + n;
+  }
+  
+  function showNote(){ clearAllViewClasses(); revealView('note'); switchTrack(bgmHome); enterNotePage(); currentView = 'note'; }
+
+  function goBack(){
+    var fromArtifact = (currentView === 'artifact-1' || currentView === 'artifact-2' || currentView === 'artifact-3' || currentView === 'note');
+    var prev = navStack.pop();
+    switch(prev){
+      case 'secret': showSecret(); break;
+      case 'yes': showYes(); break;
+      case 'no': showNo(); break;
+      case 'perf': showPerf(); break;
+      case 'please':
+        showPlease();
+        if(fromArtifact){
+          pleaseMsgIndex = pleasePhrases.length;
+          revealPleaseArtifacts();
+        }
+        break;
+      case 'artifact-1': showArtifact('1'); break;
+      case 'artifact-2': showArtifact('2'); break;
+      case 'artifact-3': showArtifact('3'); break;
+      case 'note': showNote(); break;
+      case 'being': showBeing(); break;
+      case 'here': showHere(); break;
+      case 'clefs': showClefs(); break;
+      case 'thesurface': showTheSurface(); break;
+      case 'ofstone': showOfStone(); break;
+      case 'bedroom': showBedroom(); break;
+      case 'nightmare': showNightmare(); break;
+      case 'resolution': showResolution(); break;
+      case 'end': showEnd(); break;
+      default: goHome();
+    }
+  }
+
+  document.getElementById('back-link').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
+  document.getElementById('back-link-yes').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
+  document.getElementById('back-link-no').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
+  document.getElementById('back-link-perf').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
+  document.getElementById('back-link-please').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
+  document.getElementById('back-link-note').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
+  document.getElementById('back-link-being').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
+  document.getElementById('back-link-here').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
+  document.getElementById('back-link-clefs').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
+  document.getElementById('back-link-bedroom').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
+  document.getElementById('back-link-resolution').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
+  document.getElementById('back-link-end').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
+
+  document.getElementById('msg-being').addEventListener('click', function(){ navStack.push(currentView); showBeing(); });
+  document.getElementById('msg-here').addEventListener('click', function(){ navStack.push(currentView); showHere(); });
+
+  ['2','3'].forEach(function(n){
+    document.getElementById('back-link-artifact-' + n).addEventListener('click', function(e){ e.preventDefault(); goBack(); });
+  });
+  document.getElementById('artlife-back-phrase').addEventListener('click', function(){ goToPleaseWithArtifactsShown(); });
+
+  /* ---------------- BEING KEYS LOGIC ---------------- */
+  var keysFound = 0;
+  function enterBeingPage(){
+    keysFound = 0;
+    document.querySelectorAll('.being-key').forEach(function(k){
+      k.style.display = 'block';
+    });
+  }
+
+  document.querySelectorAll('.being-key').forEach(function(keyEl){
+    keyEl.addEventListener('click', function(){
+      var soundId = keysFound + 1;
+      var snd = document.getElementById('clef-' + soundId);
+      if(snd && soundOn) {
+        var clip = snd.cloneNode(true);
+        clip.volume = 0.8;
+        clip.play().catch(function(){});
+      }
+
+      keyEl.style.display = 'none';
+      keysFound++;
+      if(keysFound >= 4){
+        setTimeout(function(){
+          navStack.push(currentView);
+          showClefs();
+        }, 500);
+      }
+    });
+  });
+
+  var noteSounds = {
+    'note-1': document.getElementById('sound-note-1'), 'note-2': document.getElementById('sound-note-2'),
+    'note-3': document.getElementById('sound-note-3'), 'note-4': document.getElementById('sound-note-4')
+  };
+  Object.keys(noteSounds).forEach(function(k){ noteSounds[k].load(); });
+
+  var noteWinningSequence = ['note-1', 'note-2', 'note-3', 'note-4'];
+  var noteClickHistory = [];
+  var noteSolved = false;
+  var imgAutismEl = document.getElementById('img-autism');
+
+  function enterNotePage(){ noteClickHistory = []; noteSolved = false; imgAutismEl.style.display = 'none'; }
+
+  document.querySelectorAll('.note-zone').forEach(function(zone){
+    zone.addEventListener('click', function(){
+      var id = zone.getAttribute('data-note');
+      var clip = noteSounds[id].cloneNode(true); clip.volume = 0.8; clip.play().catch(function(){});
+      if(noteSolved) return;
+      noteClickHistory.push(id);
+      if(noteClickHistory.length > noteWinningSequence.length){ noteClickHistory.shift(); }
+      var matches = noteClickHistory.length === noteWinningSequence.length &&
+        noteClickHistory.every(function(v, i){ return v === noteWinningSequence[i]; });
+      if(matches){
+        noteSolved = true;
+        visitedArtifacts['4'] = true;
+        imgAutismEl.style.display = 'block';
+      }
+    });
+  });
+
+  document.getElementById('page-note').addEventListener('click', function(e){
+    if(!noteSolved) return;
+    if(e.target.closest && e.target.closest('.back')) return;
+    if(e.target.closest && e.target.closest('.note-zone')) return;
+    goToPleaseWithArtifactsShown();
+  });
+
+  var pleaseContainer = document.getElementById('page-please');
+  var pleaseMessagesEl = document.getElementById('please-messages');
+  var pleasePhrases = [
+    "I think we're safe here", "The temperature is perfect. It's like being indoors",
+    "No wind. No sound. Nothing. I can't even feel the grass beneath my feet.",
+    "Something's off.", "I hope to see a horse.", "I can't remember how I got here.", "How long have I been here?"
+  ];
+  var pleaseMsgIndex = 0;
+  var pleasePlacedPositions = [];
+  var PLEASE_MIN_DIST = 170; 
+  var pleaseArtifactsEl = document.getElementById('please-artifacts');
+  var pleaseBedMsgEl = document.getElementById('please-bed-msg');
+  var pleaseArtifactsShown = false;
+  var visitedArtifacts = { '1': false, '2': false, '3': false, '4': false };
+  var artifactVideos = [
+    document.querySelector('#artifact-1 video'), 
+    document.querySelector('#artifact-2 video'), 
+    document.querySelector('#artifact-3 video'), 
+    document.querySelector('#artifact-4 video')
+  ];
+  artifactVideos.forEach(function(v){ if(v){ v.volume = 0.7; v.load(); } });
+  var artifactsRevealSound = document.getElementById('artifacts-reveal-sound');
+  artifactsRevealSound.volume = 0.3; artifactsRevealSound.load();
+  artifactsRevealSound.addEventListener('timeupdate', function(){
+    if(artifactsRevealSound.duration && artifactsRevealSound.currentTime >= artifactsRevealSound.duration - 0.20){
+      artifactsRevealSound.currentTime = 0; artifactsRevealSound.play().catch(function(){});
+    }
+  });
+
+  function enterPleasePage(){
+    pleaseMsgIndex = 0; pleaseMessagesEl.innerHTML = '';
+    pleasePlacedPositions = []; pleaseArtifactsShown = false;
+    pleaseArtifactsEl.classList.remove('show');
+    pleaseBedMsgEl.style.display = 'none';
+    artifactVideos.forEach(function(v){ if(v){ v.pause(); v.currentTime = 0; } });
+    artifactsRevealSound.pause(); artifactsRevealSound.currentTime = 0;
+  }
+
+  function pickPleasePosition(){
+    var x, y, tries = 0, ok = false;
+    while(!ok && tries < 40){
+      x = innerWidth * 0.5 + (Math.random() - 0.5) * innerWidth * 0.5;
+      y = innerHeight * 0.5 + (Math.random() - 0.5) * innerHeight * 0.5;
+      ok = pleasePlacedPositions.every(function(p){
+        var dx = p.x - x, dy = p.y - y; return Math.sqrt(dx*dx + dy*dy) >= PLEASE_MIN_DIST;
+      });
+      tries++;
+    }
+    pleasePlacedPositions.push({x:x, y:y}); return {x:x, y:y};
+  }
+
+  function allArtifactsVisited(){
+    return visitedArtifacts['1'] && visitedArtifacts['2'] && visitedArtifacts['3'] && visitedArtifacts['4'];
+  }
+
+  function revealPleaseArtifacts(){
+    pleaseArtifactsShown = true; pleaseMessagesEl.innerHTML = '';
+    pleaseArtifactsEl.classList.add('show');
+    pleaseBedMsgEl.style.display = allArtifactsVisited() ? 'block' : 'none';
+    artifactVideos.forEach(function(v){ if(v){ v.currentTime = 0; v.play().catch(function(){}); } });
+    artifactsRevealSound.currentTime = 0; artifactsRevealSound.play().catch(function(){});
+  }
+
+  function goToPleaseWithArtifactsShown(){
+    navStack.pop(); showPlease(); pleaseMsgIndex = pleasePhrases.length; revealPleaseArtifacts();
+  }
+
+  pleaseBedMsgEl.addEventListener('click', function(e){
+    e.stopPropagation();
+    goHome();
+  });
+
+  pleaseContainer.addEventListener('click', function(e){
+    if(e.target.closest && e.target.closest('.back')) return;
+    if(e.target.closest && e.target.closest('.artifact-item')) return;
+    if(e.target.closest && e.target.closest('#please-bed-msg')) return;
+    if(pleaseMsgIndex < pleasePhrases.length){
+      var phrase = pleasePhrases[pleaseMsgIndex]; pleaseMsgIndex++;
+      var pos = pickPleasePosition();
+      var el = document.createElement('p'); el.className = 'please-msg'; el.textContent = phrase;
+      el.style.left = pos.x + 'px'; el.style.top = pos.y + 'px';
+      pleaseMessagesEl.appendChild(el); return;
+    }
+    if(!pleaseArtifactsShown){ revealPleaseArtifacts(); }
+  });
+
+  ['1','2','3','4'].forEach(function(n){
+    document.getElementById('artifact-' + n).addEventListener('click', function(e){
+      e.stopPropagation(); artifactsRevealSound.pause(); navStack.push(currentView);
+      if(n === '4'){ showNote(); } else { showArtifact(n); }
+    });
+  });
+
+  var perfContainer = document.getElementById('page-perf');
+  var perfBgVideo = document.getElementById('perf-bg-video');
+  var perfHoldVideos = [
+    document.getElementById('perf-hold-1'), document.getElementById('perf-hold-2'),
+    document.getElementById('perf-hold-3'), document.getElementById('perf-hold-4')
+  ];
+  var perfHoldSound = document.getElementById('perf-hold-sound');
+  perfHoldSound.volume = 0.7;
+  var perfActiveHold = null;
+  var perfStarted = false; var perfHoldTimer = null;
+  var perfPleaseMsg = document.getElementById('perf-please-msg');
+
+  perfHoldVideos.forEach(function(v){ v.load(); }); perfHoldSound.load();
+
+  function perfShowOverlay(e){
+    if(!perfStarted) return;
+    if(e.target.closest && e.target.closest('.back')) return;
+    if(e.target === perfPleaseMsg) return;
+    perfActiveHold = perfHoldVideos[Math.floor(Math.random() * perfHoldVideos.length)];
+    perfActiveHold.classList.add('active'); perfActiveHold.currentTime = 0; perfActiveHold.play().catch(function(){});
+    if(perfHoldSound.duration && isFinite(perfHoldSound.duration) && perfHoldSound.duration > 0){
+      perfHoldSound.currentTime = Math.random() * perfHoldSound.duration;
+    }
+    perfHoldSound.play().catch(function(){});
+    clearTimeout(perfHoldTimer);
+    perfHoldTimer = setTimeout(function(){ perfPleaseMsg.style.display = 'block'; }, 5000);
+  }
+  function perfHideOverlay(){
+    if(perfActiveHold){ perfActiveHold.classList.remove('active'); perfActiveHold.pause(); perfActiveHold = null; }
+    perfHoldSound.pause(); clearTimeout(perfHoldTimer);
+  }
+  perfContainer.addEventListener('mousedown', perfShowOverlay);
+  window.addEventListener('mouseup', perfHideOverlay);
+  perfContainer.addEventListener('touchstart', perfShowOverlay, {passive:true});
+  window.addEventListener('touchend', perfHideOverlay);
+
+  function goHomeFromPleaseMsg(e){ e.stopPropagation(); goHome(); }
+  perfPleaseMsg.addEventListener('mousedown', goHomeFromPleaseMsg);
+  perfPleaseMsg.addEventListener('touchstart', goHomeFromPleaseMsg, {passive:false});
+
+  var perfIntroEl = document.getElementById('perf-intro');
+  var perfIntroTextEl = document.getElementById('perf-intro-text');
+  var perfIntroDismissed = false; var perfIntroCanDismiss = false;
+
+  function dismissPerfIntro(e){
+    if(e){ e.stopPropagation(); }
+    if(!perfIntroCanDismiss) return;
+    if(perfIntroDismissed) return;
+    perfIntroDismissed = true; perfStarted = true;
+    perfIntroEl.style.opacity = '0'; perfIntroEl.style.pointerEvents = 'none';
+    perfBgVideo.currentTime = 0; perfBgVideo.play().catch(function(){});
+  }
+  perfIntroEl.addEventListener('mousedown', dismissPerfIntro);
+  perfIntroEl.addEventListener('touchstart', dismissPerfIntro, {passive:true});
+
+  function enterPerfPage(){
+    perfIntroDismissed = false; perfIntroCanDismiss = false; perfStarted = false;
+    perfIntroTextEl.classList.remove('show'); perfIntroEl.style.opacity = '1'; perfIntroEl.style.pointerEvents = 'auto';
+    perfPleaseMsg.style.display = 'none'; clearTimeout(perfHoldTimer);
+    setTimeout(function(){
+      if(!perfIntroDismissed){
+        perfIntroTextEl.classList.add('show');
+        setTimeout(function(){ if(!perfIntroDismissed){ perfIntroCanDismiss = true; } }, 1000);
+      }
+    }, 4000);
+  }
+
+  var yesImgEl = document.getElementById('yes-img');
+  var yesUndoBtn = document.getElementById('yes-undo');
+  var yesImages = ['yes-img-1.png','yes-img-2.png','yes-img-3.png','yes-img-4.png','yes-img-5.png'];
+  var yesSoundEls = [
+    document.getElementById('yes-click-1'), document.getElementById('yes-click-2'),
+    document.getElementById('yes-click-3'), document.getElementById('yes-click-4'),
+    document.getElementById('yes-click-5')
+  ];
+  var yesIndex = 0;
+
+  function updateUndoPhrase(){
+    if(yesIndex >= 1 && yesIndex <= 4){
+      yesUndoBtn.style.display = 'block';
+      yesUndoBtn.textContent = (yesIndex === 4) ? 'almost killed you, sorry.' : "sorry, didn't mean to do that.";
+    } else { yesUndoBtn.style.display = 'none'; }
+  }
+
+  function resetYesSequence(){
+    yesIndex = 0; yesImgEl.src = yesImages[0];
+    yesImgEl.style.opacity = '0'; yesImgEl.style.pointerEvents = 'none';
+    updateUndoPhrase();
+  }
+
+  function enterYesSequence(){
+    resetYesSequence();
+    setTimeout(function(){ yesImgEl.style.opacity = '1'; yesImgEl.style.pointerEvents = 'auto'; }, 2000);
+  }
+
+  yesImgEl.addEventListener('click', function(){
+    var snd = yesSoundEls[yesIndex].cloneNode(true); snd.volume = 0.8; snd.play().catch(function(){});
+    yesIndex++;
+    if(yesIndex < yesImages.length){ yesImgEl.src = yesImages[yesIndex]; updateUndoPhrase(); }
+    else {
+      switchTrack(bgmPerf);
+      setTimeout(function(){ navStack.push(currentView); showPerf(); }, 300);
+    }
+  });
+
+  yesUndoBtn.addEventListener('click', function(){
+    if(yesIndex <= 0) return;
+    yesIndex--; yesImgEl.src = yesImages[yesIndex]; updateUndoPhrase();
+  });
+
+  document.getElementById('opt-yes').addEventListener('click', function(){ navStack.push(currentView); showYes(); });
+  document.getElementById('opt-no').addEventListener('click', function(){ navStack.push(currentView); showNo(); });
+
+  var yesnoOptionsEl = document.getElementById('yesno-options');
+  function enterSecretPage(){
+    yesnoOptionsEl.classList.remove('show');
+    setTimeout(function(){ yesnoOptionsEl.classList.add('show'); }, 3000);
+  }
+
+  var mouseX = W/2, mouseY = H/2; var lastMouseX = mouseX, lastMouseY = mouseY;
+  var mvx = 0, mvy = 0; var hasPointer = false;
+
+  function updatePointer(x, y){ 
+    mouseX = x; 
+    mouseY = y; 
+    hasPointer = true; 
+    if(currentView === 'being'){
+      var frame = document.getElementById('being-img-frame');
+      var rect = frame.getBoundingClientRect();
+      var relX = x - rect.left;
+      var relY = y - rect.top;
+      frame.style.setProperty('--flashlight-x', relX + 'px');
+      frame.style.setProperty('--flashlight-y', relY + 'px');
+    }
+  }
+  window.addEventListener('mousemove', function(e){ updatePointer(e.clientX, e.clientY); });
+  window.addEventListener('touchmove', function(e){
+    if(e.touches && e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+  }, {passive:true});
+
+  var INFLUENCE = 100; var SPEED_THRESHOLD = 6; var STRENGTH = 0.5; var FRICTION = 0.99;
+
+  function frame(){
+    mvx = mvx * 0.8 + (mouseX - lastMouseX) * 0.2;
+    mvy = mvy * 0.8 + (mouseY - lastMouseY) * 0.2;
+    lastMouseX = mouseX; lastMouseY = mouseY;
+    var speed = Math.sqrt(mvx*mvx + mvy*mvy);
+    for(var i=0; i<letters.length; i++){
+      var L = letters[i];
+      if(L.dragging){ L.el.style.transform = 'translate(' + L.x + 'px,' + L.y + 'px)'; continue; }
+      if(L.inBox){ continue; }
+      if(hasPointer && speed > SPEED_THRESHOLD){
+        var dx = L.x - mouseX; var dy = L.y - mouseY;
+        var dist = Math.sqrt(dx*dx + dy*dy) + 0.001;
+        if(dist < INFLUENCE){
+          var falloff = 1 - dist / INFLUENCE; var force = speed * STRENGTH * falloff * L.depth;
+          L.vx += (dx/dist) * force; L.vy += (dy/dist) * force;
+        }
+      }
+      L.vx *= FRICTION; L.vy *= FRICTION; L.x += L.vx; L.y += L.vy;
+      bounceOffBox(L);
+      if(L.x < BOX){ L.x = BOX; L.vx = Math.abs(L.vx); }
+      if(L.x > W - BOX){ L.x = W - BOX; L.vx = -Math.abs(L.vx); }
+      if(L.y < BOX){ L.y = BOX; L.vy = Math.abs(L.vy); }
+      if(L.y > H - BOX){ L.y = H - BOX; L.vy = -Math.abs(L.vy); }
+      L.el.style.transform = 'translate(' + L.x + 'px,' + L.y + 'px)';
+    }
+    updatePortalState();
+    requestAnimationFrame(frame);
+  }
+
+  function frameStatic(){
+    for(var i=0; i<letters.length; i++){
+      var L = letters[i]; L.el.style.transform = 'translate(' + L.x + 'px,' + L.y + 'px)';
+    }
+    updatePortalState();
+    requestAnimationFrame(frameStatic);
+  }
+
+  if(reduceMotion){ frameStatic(); } else { requestAnimationFrame(frame); }
+
+  /* ---------------- page artfact-3 ("killed") ---------------- */
+  var killedWord = "oleander";
+  var killedChars = killedWord.split('');
+  var killedStageEl = document.getElementById('stage-killed');
+  var killedLetters = [];
+  var killedGroupEls = null;
+  var killedRevealCount = 0;
+  
+  var kldSounds = [
+    document.getElementById('kld-1'), document.getElementById('kld-2'),
+    document.getElementById('kld-3'), document.getElementById('kld-4'),
+    document.getElementById('kld-5'), document.getElementById('kld-6'),
+    document.getElementById('kld-7'), document.getElementById('kld-8')
+  ];
+  kldSounds.forEach(function(s){ if(s) s.volume = 0.6; });
+
+  function getKilledGroupEls(){
+    if(!killedGroupEls){
+      killedGroupEls = [];
+      for(var i=0; i<8; i++){ killedGroupEls.push(document.getElementById('killed-g' + i)); }
+    }
+    return killedGroupEls;
+  }
+
+  function revealNextKilledGroup(){
+    var groups = getKilledGroupEls();
+    if(killedRevealCount < groups.length){
+      var el = groups[killedRevealCount];
+      if(el) el.style.opacity = '1';
+      var snd = kldSounds[killedRevealCount];
+      if(snd && soundOn){ snd.currentTime = 0; snd.play().catch(function(){}); }
+      killedRevealCount++;
+    }
+  }
+  
+  function stopKilledSounds(){
+    kldSounds.forEach(function(snd){ if(snd){ snd.pause(); snd.currentTime = 0; } });
+  }
+  
+  function enterKilledPage(){
+    killedRevealCount = 0;
+    var groups = getKilledGroupEls();
+    groups.forEach(function(g){ if(g) g.style.opacity = '0'; });
+    stopKilledSounds();
+    buildKilledLetters();
+  }
+
+  function freezeKilledLetter(L){
+    if(L.frozen) return;
+    L.frozen = true; L.dragging = false; L.vx = 0; L.vy = 0;
+    L.el.classList.remove('dragging');
+    L.el.style.transition = 'opacity 1s';
+    L.el.style.opacity = '0';
+    revealNextKilledGroup();
+    setTimeout(function(){ L.el.style.display = 'none'; }, 1000);
+  }
+
+  function buildKilledLetters(){
+    killedStageEl.innerHTML = ''; killedLetters = [];
+    var margin = 0.08; var w = innerWidth, h = innerHeight;
+    killedChars.forEach(function(ch){
+      var el = document.createElement('div'); el.className = 'letter'; el.textContent = ch;
+      killedStageEl.appendChild(el);
+      var L = {
+        el: el, x: rand(w*margin, w*(1-margin)), y: rand(h*margin, h*(1-margin)),
+        vx: rand(-0.4, 0.4), vy: rand(-0.4, 0.4), depth: rand(0.7, 1.3),
+        dragging: false, dragOffX: 0, dragOffY: 0, frozen: false
+      };
+      killedLetters.push(L); attachKilledDrag(el, L);
+    });
+  }
+
+  function attachKilledDrag(el, L){
+    var downX = 0, downY = 0, moved = false; var CLICK_TOLERANCE = 5;
+    function down(clientX, clientY){
+      if(L.frozen) return; L.dragging = true; el.classList.add('dragging');
+      L.dragOffX = clientX - L.x; L.dragOffY = clientY - L.y;
+      downX = clientX; downY = clientY; moved = false;
+    }
+    function move(clientX, clientY){
+      if(!L.dragging) return;
+      if(Math.abs(clientX - downX) > CLICK_TOLERANCE || Math.abs(clientY - downY) > CLICK_TOLERANCE){ moved = true; }
+      var nx = clientX - L.dragOffX; var ny = clientY - L.dragOffY;
+      L.vx = nx - L.x; L.vy = ny - L.y; L.x = nx; L.y = ny;
+    }
+    function up(){
+      if(!L.dragging) return; L.dragging = false; el.classList.remove('dragging');
+      if(!moved){ freezeKilledLetter(L); }
+    }
+    el.addEventListener('mousedown', function(e){ down(e.clientX, e.clientY); e.preventDefault(); });
+    window.addEventListener('mousemove', function(e){ move(e.clientX, e.clientY); });
+    window.addEventListener('mouseup', up);
+    el.addEventListener('touchstart', function(e){ var t = e.touches[0]; down(t.clientX, t.clientY); }, {passive:true});
+    window.addEventListener('touchmove', function(e){ if(L.dragging && e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY); }, {passive:true});
+    window.addEventListener('touchend', up);
+  }
+
+  buildKilledLetters();
+
+  function frameKilled(){
+    var w = innerWidth, h = innerHeight; var speed = Math.sqrt(mvx*mvx + mvy*mvy);
+    for(var i=0; i<killedLetters.length; i++){
+      var L = killedLetters[i]; if(L.frozen) continue;
+      if(L.dragging){ L.el.style.transform = 'translate(' + L.x + 'px,' + L.y + 'px)'; continue; }
+      if(hasPointer && speed > SPEED_THRESHOLD){
+        var dx = L.x - mouseX; var dy = L.y - mouseY; var dist = Math.sqrt(dx*dx + dy*dy) + 0.001;
+        if(dist < INFLUENCE){
+          var falloff = 1 - dist / INFLUENCE; var force = speed * STRENGTH * falloff * L.depth;
+          L.vx += (dx/dist) * force; L.vy += (dy/dist) * force;
+        }
+      }
+      L.vx *= FRICTION; L.vy *= FRICTION; L.x += L.vx; L.y += L.vy;
+      if(L.x < BOX){ L.x = BOX; L.vx = Math.abs(L.vx); }
+      if(L.x > w - BOX){ L.x = w - BOX; L.vx = -Math.abs(L.vx); }
+      if(L.y < BOX){ L.y = BOX; L.vy = Math.abs(L.vy); }
+      if(L.y > h - BOX){ L.y = h - BOX; L.vy = -Math.abs(L.vy); }
+      L.el.style.transform = 'translate(' + L.x + 'px,' + L.y + 'px)';
+    }
+    requestAnimationFrame(frameKilled);
+  }
+
+  function frameKilledStatic(){
+    for(var i=0; i<killedLetters.length; i++){
+      var L = killedLetters[i]; if(L.frozen) continue;
+      L.el.style.transform = 'translate(' + L.x + 'px,' + L.y + 'px)';
+    }
+    requestAnimationFrame(frameKilledStatic);
+  }
+
+  if(reduceMotion){ frameKilledStatic(); } else { requestAnimationFrame(frameKilled); }
+
+  /* ---------------- ARTIFACT-2 LOGIC ---------------- */
+  var lightImgSet1 = ['light-1.JPG','light-2.JPG','light-3.JPG','light-4.JPG','light-5.JPG','light-6.JPG'];
+  var lightImgSet2 = ['light-a.JPG','light-b.JPG','light-c.JPG','light-d.JPG','light-f.JPG'];
+  
+  [...lightImgSet1, ...lightImgSet2].forEach(function(src){
+    var img = new Image();
+    img.src = src;
+  });
+
+  var lightCounter = 0;
+  var lightIsVisible = false;
+  var lightContainer = document.getElementById('page-artifact-2');
+  var lightDisplay = document.getElementById('light-display-img');
+  var sonLose = document.getElementById('son-lose');
+  var sfxLight1 = document.getElementById('switch-sfx-1');
+  var sfxLight2 = document.getElementById('switch-sfx-2');
+
+  function resetLightArtifact(){
+    lightCounter = 0;
+    lightIsVisible = false;
+    lightDisplay.style.display = 'none';
+    lightContainer.style.background = "#000 url('img-artfact-2.JPG') center center / cover no-repeat";
+    for(let i=1; i<=5; i++){ document.getElementById('light-msg-' + i).style.display = 'none'; }
+    sonLose.pause();
+    sonLose.currentTime = 0;
+  }
+
+  function enterArtifact2(){
+    if(lightCounter > 42){ resetLightArtifact(); }
+    lightIsVisible = false;
+    lightDisplay.style.display = 'none';
+  }
+
+  lightContainer.addEventListener('click', function(e){
+    if(e.target.closest && e.target.closest('.back')) return;
+
+    if(!lightIsVisible){
+      lightIsVisible = true;
+      lightCounter++;
+      
+      if(lightCounter > 42){
+        lightDisplay.style.display = 'none';
+        lightContainer.style.background = "#000";
+        sonLose.pause();
+        silenceAmbient(); 
+        for(let i=1; i<=4; i++){ document.getElementById('light-msg-' + i).style.display = 'none'; }
+        document.getElementById('light-msg-5').style.display = 'block';
+        return;
+      }
+
+      var currentSet = (lightCounter > 18) ? lightImgSet2 : lightImgSet1;
+      var randomImg = currentSet[Math.floor(Math.random() * currentSet.length)];
+      lightDisplay.src = randomImg;
+      lightDisplay.style.display = 'block';
+      
+      if(soundOn) sfxLight1.cloneNode(true).play().catch(function(){});
+
+      if(lightCounter > 18){
+        document.getElementById('light-msg-1').style.display = 'block';
+        if(soundOn && sonLose.paused) sonLose.play().catch(function(){});
+      }
+      if(lightCounter > 24) document.getElementById('light-msg-2').style.display = 'block';
+      if(lightCounter > 30) document.getElementById('light-msg-3').style.display = 'block';
+      if(lightCounter > 36) document.getElementById('light-msg-4').style.display = 'block';
+
+    } else {
+      lightIsVisible = false;
+      lightCounter++;
+      lightDisplay.style.display = 'none';
+      
+      if(lightCounter <= 42) {
+        if(soundOn) sfxLight2.cloneNode(true).play().catch(function(){});
+      }
+      
+      if(lightCounter > 42){
+        lightContainer.style.background = "#000";
+      }
+    }
+  });
+
+
+  /* ---------------- sound ---------------- */
+  var bgmHome = document.getElementById('bgm-home');
+  var bgmSecret = document.getElementById('bgm-secret');
+  var bgmYes = document.getElementById('bgm-yes');
+  var bgmPerf = document.getElementById('bgm-perf');
+  var corridorAudio = document.getElementById('corridor-audio');
+  var soundBtn = document.getElementById('sound-toggle');
+  var soundOn = false;
+  var unlocked = false;
+  var currentTrack = bgmHome;
+
+  bgmHome.volume = 0.6; 
+  bgmSecret.volume = 0.6; 
+  bgmYes.volume = 0.6; 
+  bgmPerf.volume = 0.6;
+  corridorAudio.volume = 0.3; 
+
+  function switchTrack(track){
+    if(currentTrack === track) return;
+    if(unlocked && currentTrack){ currentTrack.pause(); currentTrack.currentTime = 0; }
+    currentTrack = track;
+    if(unlocked && soundOn && currentTrack){ currentTrack.play().catch(function(){}); }
+  }
+
+  function silenceAmbient(){ if(currentTrack){ currentTrack.pause(); } currentTrack = null; }
+
+  function unlockAndPlay(){
+    if(unlocked) return;
+    unlocked = true;
+    soundOn = true; soundBtn.textContent = 'son : on';
+    if(currentView === 'nightmare'){ nightmareVideo.muted = false; }
+    if(currentTrack) {
+        currentTrack.play().catch(function(){});
+    }
+  }
+  window.addEventListener('mousedown', unlockAndPlay, {once:true});
+  window.addEventListener('touchstart', unlockAndPlay, {once:true});
+
+  soundBtn.addEventListener('click', function(){
+    if(!unlocked){ unlockAndPlay(); return; }
+    if(soundOn){
+      if(currentTrack) currentTrack.pause();
+      kldSounds.forEach(function(s){ if(s) s.pause(); });
+      sonLose.pause();
+      corridorAudio.pause();
+      nightmareVideo.muted = true;
+      soundOn = false; soundBtn.textContent = 'son : off';
+    } else {
+      if(currentTrack) currentTrack.play();
+      for(var i=0; i<killedRevealCount; i++){ if(kldSounds[i]) kldSounds[i].play(); }
+      if(lightCounter > 18 && lightCounter <= 42 && currentView === 'artifact-2') sonLose.play();
+      if(currentView === 'no' && document.getElementById('corridor-video').style.display !== 'none') corridorAudio.play();
+      nightmareVideo.muted = false;
+      soundOn = true; soundBtn.textContent = 'son : on';
+    }
+  });
+
+  window.addEventListener('keydown', function(e){
+    if(document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) return;
+    if(e.key === '1'){ goHome(); }
+    if(e.key === '2'){ solvedSublime = true; goHome(); navStack.push('home'); showSecret(); }
+    if(e.key === '3'){ solvedSublime = true; goHome(); navStack.push('home'); navStack.push('secret'); showYes(); }
+    if(e.key === '4'){ solvedSublime = true; goHome(); navStack.push('home'); navStack.push('secret'); showNo(); }
+    if(e.key === '5'){ solvedSublime = true; goHome(); navStack.push('home'); navStack.push('secret'); navStack.push('yes'); showPerf(); }
+    if(e.key === '6'){ solvedPlease = true; goHome(); navStack.push('home'); showPlease(); }
+    if(e.key === '7'){ goHome(); navStack.push('home'); navStack.push('please'); showArtifact('1'); }
+    if(e.key === '8'){ goHome(); navStack.push('home'); navStack.push('please'); showArtifact('2'); }
+    if(e.key === '9'){ goHome(); navStack.push('home'); navStack.push('please'); showArtifact('3'); }
+    if(e.key === 'n'){ goHome(); navStack.push('home'); navStack.push('please'); showNote(); }
+    if(e.key === 'b'){ goHome(); navStack.push('home'); navStack.push('no'); showBeing(); }
+    if(e.key === 'c'){ goHome(); navStack.push('home'); navStack.push('no'); navStack.push('being'); showClefs(); }
+    if(e.key === 'v'){ solvedBed = true; goHome(); navStack.push('home'); showBedroom(); }
+    if(e.key === 't'){ solvedBed = true; goHome(); navStack.push('home'); navStack.push('bedroom'); showNightmare(); }
+    if(e.key === 'r'){ solvedBed = true; goHome(); navStack.push('home'); navStack.push('bedroom'); showResolution(); }
+    if(e.key === 'e'){ solvedBed = true; goHome(); navStack.push('home'); navStack.push('bedroom'); navStack.push('resolution'); showEnd(); }
+    if(e.key === 'h' && currentView === 'bedroom' && bedroomLightOn){ bedroomHitboxesEl.classList.toggle('debug'); }
+    if(e.key === 'h' && currentView === 'resolution' && resolutionLightOn){ resolutionHitboxesEl.classList.toggle('debug'); }
+  });
+})();
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nox Oleander — Sublime in all Places</title>
+<meta name="description" content="Nox Oleander — Sublime in all Places">
+<style>
+  :root{
+    --letter-color:#ffe600;
+  }
+  *{ box-sizing:border-box; }
+  html, body{
+    margin:0;
+    height:100%;
+    overflow:hidden;
+    background:#000;
+  }
+
+  #bg{
+    position:fixed;
+    inset:0;
+    background:#000;
+    z-index:0;
+    overflow:hidden;
+  }
+  #bg video{
+    position:absolute;
+    top:50%; left:50%;
+    min-width:100%; min-height:100%;
+    width:auto; height:auto;
+    transform:translate(-50%,-50%);
+    object-fit:cover;
+  }
+
+  #stage{
+    position:fixed;
+    inset:0;
+    z-index:1;
+    overflow:hidden;
+  }
+
+  #portal{
+    position:fixed;
+    width:150px;
+    height:90px;
+    left:50%;
+    top:50%;
+    transform:translate(-50%, -50%);
+    background:transparent;
+    border:1px solid rgba(255,255,255,.8);
+    z-index:1;
+  }
+
+  #secret-view, #view-yes, #view-no, #page-perf, #page-please,
+  #page-artlife, #page-artifact-2, #page-artifact-3, #page-being, #page-here, #page-clefs,
+  #page-thesurface, #page-ofstone, #page-bedroom, #page-nightmare, #page-resolution, #page-end {
+    position:fixed;
+    inset:0;
+    z-index:3;
+    background:#000;
+    overflow:hidden;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 1.1s;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+  }
+  #page-nightmare {
+    transition:none;
+  }
+
   /* PAGE BEING - LOGIQUE CADRE ET LAMPE */
   #page-being {
     background: #000;
